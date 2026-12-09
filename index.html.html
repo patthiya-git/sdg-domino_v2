@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDG Domino: Connect the Dots, Transform Your City</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1d4f91;--blue2:#2f6fbf;--ink:#1c2430;--muted:#5b6675;--bg:#f3f5f8;--card:#fff;--line:#dde3ea;--ok:#2e8b57;--okbg:#e7f5ec;--bad:#c8402f;--badbg:#fbe9e6;--warn:#d98a12;--warnbg:#fff4e0;--sel:#ffd34d}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{font-family:"IBM Plex Sans Thai","Sarabun","Tahoma",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+.sdgbar{display:flex;height:6px}.sdgbar span{flex:1}
+.top{background:var(--blue);color:#fff;padding:10px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top .brand{font-weight:700;font-size:18px}.top .brand small{font-weight:400;opacity:.8;font-size:13px;margin-left:6px}.top .sp{flex:1}
+.pill{background:rgba(255,255,255,.15);border-radius:999px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.langbtn{background:#fff;color:var(--blue);border:0;border-radius:999px;padding:5px 12px;font-weight:600;font-size:14px}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+h1{font-size:30px;margin:0 0 4px;color:var(--blue)}h2{font-size:22px;margin:0 0 6px}h3{font-size:17px;margin:0 0 6px}
+.muted{color:var(--muted)}.small{font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}h1{font-size:24px}}
+label.f{display:block;font-weight:600;margin:10px 0 4px}
+input[type=text],select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:16px;background:#fff}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 20px;font-weight:600}
+.btn:hover{background:var(--blue2)}.btn:disabled{background:#aab4c0;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}.btn.green{background:var(--ok)}
+.btn.sm{padding:6px 12px;font-size:14px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line)}.mission:last-child{border-bottom:0}
+.mnum{flex:0 0 34px;height:34px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.prac{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:760px){.prac{grid-template-columns:1fr}}
+.prac button{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.prac button:hover{border-color:var(--blue)}
+.lvhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lvhead .tag{color:#fff;border-radius:8px;padding:3px 10px;font-weight:600;font-size:14px}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px 12px}
+.timer.low{color:var(--bad);border-color:var(--bad)}
+.progress{display:flex;gap:4px;margin:6px 0 14px}.progress span{flex:1;height:6px;border-radius:4px;background:#d6dde6}
+.progress span.done{background:var(--ok)}.progress span.cur{background:var(--sel)}
+.intro{background:#eaf1fb;border-left:4px solid var(--blue);border-radius:8px;padding:12px 14px;margin-bottom:14px}
+.learn{display:inline-block;background:#fff;border:1px solid #c9d8ee;color:var(--blue);border-radius:999px;padding:2px 10px;font-size:13px;margin-top:6px}
+.subcount{display:inline-block;background:#eef1f5;border-radius:999px;padding:1px 10px;font-size:13px;color:var(--muted);margin-left:6px}
+.chain{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+@media(max-width:900px){.chain{grid-template-columns:repeat(2,1fr)}}
+.slot{border:2px dashed #b9c4d2;border-radius:12px;min-height:150px;padding:8px;background:#fafbfd;display:flex;flex-direction:column;cursor:pointer;transition:.15s}
+.slot.hover,.slot.target{border-color:var(--blue);background:#eef4fd}
+.slot .sl{font-size:12px;font-weight:700;color:#fff;border-radius:6px;padding:2px 8px;align-self:flex-start;margin-bottom:6px}
+.slot .sh{font-size:12px;color:var(--muted);margin-bottom:4px}
+.slot.ok{border-style:solid;border-color:var(--ok);background:var(--okbg)}.slot.bad{border-style:solid;border-color:var(--bad);background:var(--badbg)}
+.pool{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;min-height:60px;padding:12px;border-radius:12px;background:#eef1f5}
+.gc{background:#fff;border:1.5px solid #cdd5df;border-radius:10px;padding:9px 12px;font-size:14px;max-width:260px;box-shadow:0 1px 2px rgba(0,0,0,.05);cursor:grab;user-select:none}
+.gc.sel{border-color:#c79500;background:#fff8d9;box-shadow:0 0 0 3px var(--sel)}.gc.inslot{max-width:none;cursor:pointer}
+.sdgchip{display:inline-block;color:#fff;font-weight:700;border-radius:6px;padding:1px 7px;font-size:13px;margin-right:4px}
+.fb{border-radius:10px;padding:12px 14px;margin-top:12px}
+.fb.ok{background:var(--okbg);border:1px solid #b8e0c6}.fb.bad{background:var(--badbg);border:1px solid #f0c3bb}.fb.warn{background:var(--warnbg);border:1px solid #f1d29b}
+.fb ul{margin:6px 0 0;padding-left:20px}
+.opts{display:grid;gap:10px;margin-top:10px}
+.opt{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt .lt{flex:0 0 26px;height:26px;border-radius:50%;background:#e8edf3;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt:disabled{cursor:default;color:inherit}
+.objective{font-size:18px;font-weight:600}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.match{grid-template-columns:1fr}}
+.mi{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.mi.sel{border-color:#c79500;background:#fff8d9;box-shadow:0 0 0 3px var(--sel)}.mi.used{opacity:.55}
+.mi.ok{border-color:var(--ok);background:var(--okbg)}.mi.bad{border-color:var(--bad);background:var(--badbg)}
+.asg{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;border-radius:6px;padding:1px 8px;background:#e8edf3}.asg.none{color:var(--muted);font-weight:400}
+.pp{border:2px solid var(--blue);border-radius:14px;overflow:hidden}
+.pp .pph{background:var(--blue);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.pprow{display:grid;grid-template-columns:200px 1fr;gap:12px;padding:10px 16px;border-top:1px solid var(--line);align-items:center}
+@media(max-width:760px){.pprow{grid-template-columns:1fr}}
+.pprow.ok{background:var(--okbg)}.pprow.bad{background:var(--badbg)}.pprow .why{grid-column:1/-1;font-size:14px}
+.budget{position:sticky;top:0;z-index:5;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px}
+.bar{height:12px;background:#e6ebf1;border-radius:999px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--ok);transition:.2s}.bar i.over{background:var(--bad)}
+.src{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;cursor:pointer;width:100%;text-align:left}
+.src.sel{border-color:var(--blue);background:#eef4fd}.src.ok{border-color:var(--ok);background:var(--okbg)}.src.bad{border-color:var(--bad);background:var(--badbg)}
+.coin{flex:0 0 auto;background:#ffe9a8;color:#7a5600;font-weight:700;border-radius:999px;padding:2px 10px;font-size:14px}
+.qual{font-size:12px;border-radius:6px;padding:1px 6px;margin-left:6px}
+.citybox{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+@media(max-width:760px){.citybox{grid-template-columns:repeat(2,1fr)}}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px}.stat b{display:block;font-size:18px;color:var(--blue)}.stat span{font-size:13px;color:var(--muted)}
+.done{background:linear-gradient(135deg,#1d4f91,#2f6fbf);color:#fff;border-radius:14px;padding:16px 20px;margin-top:16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.done .big{font-size:28px;font-weight:700}.done .btn{background:#fff;color:var(--blue)}
+.score-big{font-size:56px;font-weight:700;color:var(--blue);line-height:1}
+.badge{display:inline-block;background:var(--sel);color:#4a3600;font-weight:700;border-radius:999px;padding:6px 16px;margin-top:8px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-size:15px}
+th{color:var(--muted);font-weight:600;font-size:13px}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1c2430;color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.3s;pointer-events:none}.toast.show{opacity:1}
+@media print{.top,.actions,.langbtn,.noprint{display:none!important}body{background:#fff}.card{border:1px solid #ccc}}
+</style>
+</head>
+<body>
+<div class="sdgbar" id="sdgbar"></div>
+<div class="top">
+  <div class="brand">SDG Domino <small>Connect the Dots, Transform Your City</small></div>
+  <div class="sp"></div><div id="topinfo"></div>
+  <button class="langbtn" id="langbtn" onclick="toggleLang()">EN</button>
+</div>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= HELPERS ================= */
+const SDGC=['#E5243B','#DDA63A','#4C9F38','#C5192D','#FF3A21','#26BDE2','#FCC30B','#A21942','#FD6925','#DD1367','#FD9D24','#BF8B2E','#3F7E44','#0A97D9','#56C02B','#00689D','#19486A'];
+document.getElementById('sdgbar').innerHTML=SDGC.map(c=>`<span style="background:${c}"></span>`).join('');
+const sdgColor=g=>SDGC[(parseInt(g,10)||11)-1];
+const S={lang:'th',screen:'start',mode:'game',team:'',city:'',seed:'',li:0,ls:null,results:[],timeLeft:0,timeLimit:0,timer:null,drag:null};
+const B=(th,en)=>({th,en});
+const t=o=>o==null?'':(typeof o==='string'?o:(o[S.lang]??o.th));
+const TH=()=>S.lang==='th';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let rng=Math.random;
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let x=Math.imul(a^a>>>15,1|a);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296}}
+function hashStr(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const draw=(n,k)=>shuffle([...Array(n).keys()]).slice(0,k);
+const LET='ABCDEFGH';
+const chip=code=>`<span class="sdgchip" style="background:${sdgColor(String(code).split('.')[0])}">${code}</span>`;
+const chips=s=>s.split(' & ').map(chip).join('');
+function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2200)}
+
+const U={
+  sub:B('เกมฝึกออกแบบตัวชี้วัดของเมืองให้เชื่อมโยงกับ SDGs สำหรับเจ้าหน้าที่และผู้บริหารเมือง','A game on designing city indicators linked to the SDGs, for city officials and decision-makers'),
+  team:B('ชื่อทีม','Team name'),city:B('ชื่อเมือง (เมืองจำลองหรือเมืองจริงของทีม)','City name (simulated or your real city)'),
+  teamPh:B('เช่น ทีมคลองแห','e.g. Team Khlong Hae'),cityPh:B('เช่น เทศนครแห่งอนาคต','e.g. Future City'),
+  seed:B('รหัสชุดโจทย์ (ไม่บังคับ)','Question-set code (optional)'),
+  seedHelp:B('ถ้าแข่งกันหลายทีม ให้ใส่รหัสเดียวกัน (เช่น HY2026) ทุกทีมจะได้โจทย์ชุดเดียวกัน ถ้าเว้นว่าง เกมจะสุ่มโจทย์ใหม่ทุกครั้ง','For a fair competition give every team the same code (e.g. HY2026) so all get the same questions. Leave blank for a fresh random set.'),
+  start:B('เริ่มภารกิจ','Start mission'),missions:B('6 ภารกิจ (ประมาณ 23 นาที)','6 missions (about 23 minutes)'),
+  how:B('วิธีเล่น','How to play'),
+  howTxt:B('เล่นเป็นทีม ทีมละ 1 เครื่อง แต่ละภารกิจมีคะแนนเต็ม 100 และโบนัสเวลาสูงสุด 20 คะแนน (ตอบถูกเร็วได้โบนัสมาก) หมดเวลาแล้วยังเล่นต่อได้ แต่ไม่ได้โบนัส คลังโจทย์มีภารกิจละ 10 ข้อ เกมจะสุ่มมาเล่นทุกครั้ง','Play in teams, one device per team. Each mission is worth 100 points plus up to 20 time-bonus points. When time runs out you can keep playing without the bonus. Each mission has a bank of 10 exercises; the game draws from it each time.'),
+  practice:B('โหมดฝึกซ้อม — เล่นครบทั้ง 10 โจทย์ของภารกิจที่เลือก','Practice mode — play all 10 exercises of one mission'),
+  practiceNote:B('เหมาะสำหรับทบทวนหลังเวิร์กช็อป หรือให้วิทยากรเลือกโจทย์ไปอภิปราย คะแนนไม่ถูกบันทึกในกระดานคะแนน','Good for review after the workshop or for facilitators picking cases to discuss. Scores are not saved to the leaderboard.'),
+  practiceMode:B('โหมดฝึกซ้อม','Practice mode'),
+  board:B('กระดานคะแนน (เครื่องนี้)','Leaderboard (this device)'),noBoard:B('ยังไม่มีทีมที่เล่นจบบนเครื่องนี้','No teams have finished on this device yet'),
+  clearBoard:B('ล้างกระดานคะแนน','Clear leaderboard'),confirmClear:B('ล้างคะแนนทุกทีมบนเครื่องนี้?','Clear all team scores on this device?'),
+  mission:B('ภารกิจ','Mission'),learn:B('เรียนรู้','Learn'),bank:B('คลัง 10 โจทย์ · สุ่มเล่น','bank of 10 · plays'),
+  check:B('ตรวจคำตอบ','Check answers'),next:B('ภารกิจถัดไป →','Next mission →'),toSummary:B('ดูผลสรุป →','See results →'),reset:B('ล้างคำตอบ','Clear'),
+  missionScore:B('คะแนนภารกิจ','Mission score'),timeBonus:B('โบนัสเวลา','Time bonus'),total:B('คะแนนรวม','Total'),score:B('คะแนน','Score'),
+  playAgain:B('เล่นใหม่ (ทีมถัดไป)','Play again (next team)'),print:B('พิมพ์ / บันทึก PDF','Print / Save PDF'),
+  copy:B('คัดลอกผลลัพธ์','Copy results'),copied:B('คัดลอกแล้ว','Copied'),takeaways:B('สิ่งที่ควรจำ','Key takeaways'),discuss:B('ชวนคุยต่อในทีม','Discuss as a team'),
+  correct:B('ถูกต้อง!','Correct!'),wrong:B('ยังไม่ใช่','Not quite'),
+  quit:B('ออกไปหน้าแรก','Back to start'),confirmQuit:B('ออกจากเกม? คะแนนของทีมนี้จะไม่ถูกบันทึก','Leave the game? This team’s score will not be saved.'),
+  tapHint:B('แตะการ์ดเพื่อเลือก แล้วแตะช่องที่ต้องการวาง (บนคอมพิวเตอร์ลากวางได้) แตะการ์ดในช่องเพื่อเอาออก','Tap a card, then tap a slot to place it (drag & drop works on desktop). Tap a placed card to remove it.'),
+  nextChain:B('ห่วงโซ่ถัดไป →','Next chain →'),nextPP:B('Passport ถัดไป →','Next passport →'),finishLevel:B('จบภารกิจ','Finish mission'),
+  nextQ:B('ข้อถัดไป →','Next question →'),q:B('ข้อ','Question'),team_:B('ทีม','Team'),rank:B('อันดับ','Rank'),
+  needAll:B('ใส่ให้ครบทุกช่องก่อนตรวจคำตอบ','Fill every slot before checking'),
+  objective:B('เป้าหมายของเมือง','City objective'),pickBest:B('ตัวชี้วัดใดเหมาะสมที่สุดสำหรับวัดเป้าหมายนี้?','Which indicator best measures this objective?'),
+  practiceAgain:B('ฝึกภารกิจนี้อีกครั้ง','Practise this mission again'),
+};
+
+const CITY=[
+  {v:'100,000',l:B('ประชากร (คน)','Population')},{v:'20%',l:B('ผู้สูงอายุ','Older persons')},
+  {v:'150',l:B('ขยะมูลฝอย (ตัน/วัน)','Solid waste (t/day)')},{v:'15%',l:B('ขยะที่นำกลับมาใช้ประโยชน์','Waste recovered')},
+  {v:'8,000',l:B('ครัวเรือนในพื้นที่เสี่ยงน้ำท่วม','Flood-risk households')},{v:'40%',l:B('ประชากรเข้าถึงขนส่งสาธารณะ','Access to public transport')},
+  {v:'4',l:B('พื้นที่สีเขียว (ตร.ม./คน)','Green space (m²/person)')},{v:'62',l:B('วันที่ PM2.5 เกินมาตรฐาน/ปี','Days PM2.5 above standard/yr')},
+];
+const cityHTML=()=>`<div class="citybox">${CITY.map(c=>`<div class="stat"><b>${c.v}</b><span>${t(c.l)}</span></div>`).join('')}</div>`;
+
+/* ================= MISSION 1: RESULTS CHAINS (10) ================= */
+const SLOTS=[
+  {c:'#6b7a8f',l:B('1. ปัญหาเมือง','1. Urban problem'),h:B('เราจะแก้อะไร','What are we solving?')},
+  {c:'#8a5cc2',l:B('2. กิจกรรม','2. Activity'),h:B('เราทำอะไร','What we do')},
+  {c:'#d9822b',l:B('3. ผลผลิต (Output)','3. Output'),h:B('สิ่งที่ส่งมอบ','What we deliver')},
+  {c:'#2e8b57',l:B('4. ผลลัพธ์ (Outcome)','4. Outcome'),h:B('อะไรเปลี่ยนไปสำหรับคน','What changes for people')},
+  {c:'#1d4f91',l:B('5. ตัวชี้วัดผลลัพธ์','5. Outcome indicator'),h:B('เราวัดการเปลี่ยนแปลงอย่างไร','How we measure the change')},
+  {c:'#19486A',l:B('6. SDG Target','6. SDG Target'),h:B('เชื่อมกับเป้าหมายระดับโลก','Global link')},
+];
+const CH_RAW=[
+ {theme:B('การจัดการขยะ','Waste management'),icon:'♻️',sdg:'12.5 & 11.6',c:[
+   B('ปริมาณขยะที่ต้องนำไปฝังกลบสูงขึ้นทุกปี (150 ตัน/วัน)','Landfilled waste keeps rising (150 t/day)'),
+   B('จัดระบบคัดแยกขยะต้นทางและจุดรับขยะรีไซเคิลในชุมชน','Set up source separation and community recycling points'),
+   B('8,000 ครัวเรือนได้รับถังแยกขยะและคำแนะนำการคัดแยก','8,000 households receive sorting bins and guidance'),
+   B('ครัวเรือนคัดแยกขยะถูกต้องมากขึ้น ขยะถูกนำกลับมาใช้ประโยชน์เพิ่มขึ้น','More households sort correctly; more waste is recovered'),
+   B('ร้อยละของขยะมูลฝอยที่ถูกนำกลับมาใช้ประโยชน์','% of municipal solid waste recovered')],
+  traps:[{x:B('จำนวนครั้งที่จัดอบรมการคัดแยกขยะ','Number of waste-sorting trainings held'),why:B('กับดักกิจกรรม: นับว่าเราทำอะไรไปกี่ครั้ง แต่ไม่ได้บอกว่าพฤติกรรมของคนเปลี่ยนหรือไม่','Activity trap: counts what we did, not whether behaviour changed')},
+         {sdg:'11.2',why:B('SDG 11.2 คือระบบขนส่งสาธารณะ ไม่เกี่ยวกับขยะ','SDG 11.2 is transport, not waste')}]},
+ {theme:B('น้ำท่วม','Flooding'),icon:'🌊',sdg:'11.5 & 13.1',c:[
+   B('ชุมชนริมคลอง 8,000 ครัวเรือนถูกน้ำท่วมซ้ำซากทุกปี','8,000 canal-side households are flooded every year'),
+   B('ติดตั้งระบบเตือนภัยล่วงหน้าและจัดทำแผนอพยพร่วมกับชุมชน','Install early warning and co-develop evacuation plans with communities'),
+   B('ระบบเตือนภัยครอบคลุม 12 ชุมชนเสี่ยง และทุกชุมชนมีแผนอพยพ','Early warning covers 12 at-risk communities, each with an evacuation plan'),
+   B('ครัวเรือนเสี่ยงอพยพได้ทันเวลา ความเสียหายจากน้ำท่วมลดลง','At-risk households evacuate in time; flood losses fall'),
+   B('จำนวนผู้ได้รับผลกระทบโดยตรงจากน้ำท่วม ต่อประชากร 100,000 คน','People directly affected by floods per 100,000 population')],
+  traps:[{x:B('ร้อยละความสำเร็จในการเบิกจ่ายงบประมาณโครงการ','% of project budget disbursed'),why:B('กับดัก 100%: ใช้งบครบไม่ได้แปลว่าคนถูกน้ำท่วมน้อยลง','The 100% trap: spending the budget does not mean fewer people are flooded')},
+         {sdg:'11.7',why:B('SDG 11.7 คือพื้นที่สีเขียวและพื้นที่สาธารณะ ภัยพิบัติอยู่ที่ 11.5 และ 13.1','11.7 is green & public space; disasters are 11.5 and 13.1')}]},
+ {theme:B('ขนส่งสาธารณะ','Public transport'),icon:'🚌',sdg:'11.2',c:[
+   B('ประชากรเพียง 40% เข้าถึงขนส่งสาธารณะ ชุมชนรอบนอกต้องพึ่งรถส่วนตัว','Only 40% can access public transport; outer areas depend on private vehicles'),
+   B('เปิดเส้นทางรถโดยสารใหม่เชื่อมชุมชนรอบนอกกับตัวเมือง','Launch new bus routes linking outer communities with the centre'),
+   B('รถโดยสาร 3 เส้นทางใหม่ และจุดจอดที่ทุกคนเข้าถึงได้ 60 จุด','3 new routes and 60 accessible stops'),
+   B('ผู้อยู่อาศัยรอบนอกเดินทางด้วยขนส่งสาธารณะได้สะดวกขึ้น','Outer-area residents can travel by public transport'),
+   B('ร้อยละของประชากรที่อยู่ในระยะ 500 ม. จากจุดจอดรถสาธารณะ','% of population within 500 m of a public transport stop')],
+  traps:[{x:B('จำนวนรถโดยสารที่จัดซื้อ','Number of buses procured'),why:B('เป็นตัวนับ Output ซื้อรถเพิ่มไม่ได้แปลว่าคนเข้าถึงได้ ถ้าเส้นทางไม่ผ่านชุมชน','An output count: more buses ≠ access if routes miss communities')},
+         {sdg:'11.6',why:B('SDG 11.6 คือคุณภาพอากาศและการจัดการขยะ','11.6 is air quality and waste')}]},
+ {theme:B('พื้นที่สีเขียว','Green space'),icon:'🌳',sdg:'11.7',c:[
+   B('พื้นที่สีเขียวเพียง 4 ตร.ม./คน หลายชุมชนไม่มีสวนใกล้บ้าน','Only 4 m² of green space per person; many communities have no nearby park'),
+   B('เปลี่ยนที่ดินรกร้างของรัฐเป็นสวนขนาดเล็ก (pocket park) ร่วมกับชุมชน','Turn vacant public land into pocket parks with communities'),
+   B('สวนขนาดเล็ก 10 แห่งเปิดให้บริการในชุมชนที่ขาดพื้นที่สีเขียว','10 pocket parks open in under-served communities'),
+   B('ผู้อยู่อาศัยในชุมชนเหล่านี้มีพื้นที่สีเขียวใกล้บ้านและใช้งานจริง','Residents of these communities have and use green space nearby'),
+   B('ร้อยละของประชากรที่อาศัยอยู่ในระยะ 400 ม. จากพื้นที่สีเขียวสาธารณะ','% of population living within 400 m of public green space')],
+  traps:[{x:B('จำนวนต้นไม้ที่ปลูกในวันต้นไม้แห่งชาติ','Trees planted on National Tree Day'),why:B('กับดักกิจกรรม: ปลูกต้นไม้แล้ว แต่ไม่รู้ว่าคนเข้าถึงพื้นที่สีเขียวได้มากขึ้นหรือไม่','Activity trap: trees planted say nothing about access')},
+         {sdg:'11.5',why:B('SDG 11.5 คือภัยพิบัติ','11.5 is disasters')}]},
+ {theme:B('ฝุ่น PM2.5','PM2.5 air pollution'),icon:'😷',sdg:'11.6 & 3.9',c:[
+   B('ค่าฝุ่น PM2.5 เกินมาตรฐาน 62 วันต่อปี ส่วนใหญ่ช่วงหน้าแล้ง','PM2.5 exceeds the standard 62 days a year, mostly in the dry season'),
+   B('ควบคุมการเผาในที่โล่งและตรวจรถควันดำร่วมกับอำเภอและชุมชน','Control open burning and inspect smoky vehicles with district and communities'),
+   B('ทุกตำบลมีเครือข่ายเฝ้าระวังการเผา และตรวจรถควันดำ 5,000 คัน','Burning watch networks in every subdistrict; 5,000 vehicles inspected'),
+   B('การเผาในที่โล่งและมลพิษจากรถลดลง คุณภาพอากาศดีขึ้น','Less open burning and vehicle emissions; air quality improves'),
+   B('จำนวนวันที่ค่า PM2.5 เฉลี่ย 24 ชม. เกินมาตรฐานต่อปี','Days per year with 24-hr PM2.5 above the national standard')],
+  traps:[{x:B('จำนวนหน้ากากอนามัยที่แจก','Number of face masks distributed'),why:B('ช่วยป้องกันคน แต่ไม่ได้ลดฝุ่น เป็นตัวชี้วัดกิจกรรม ไม่ใช่ผลลัพธ์ด้านคุณภาพอากาศ','Protects people but does not reduce pollution: an activity, not an air-quality outcome')},
+         {sdg:'12.5',why:B('SDG 12.5 คือการลดขยะ','12.5 is waste reduction')}]},
+ {theme:B('น้ำเสีย','Wastewater'),icon:'🚱',sdg:'6.3',c:[
+   B('น้ำเสียจากครัวเรือนไหลลงคลองโดยไม่ผ่านการบำบัด','Household wastewater flows untreated into canals'),
+   B('วางท่อรวบรวมน้ำเสียและเดินระบบบำบัดน้ำเสียรวม','Lay sewer pipes and operate a central treatment plant'),
+   B('ท่อรวบรวมน้ำเสีย 25 กม. เชื่อมต่อ 6,000 ครัวเรือน','25 km of sewers connecting 6,000 households'),
+   B('น้ำเสียได้รับการบำบัดมากขึ้น คุณภาพน้ำในคลองดีขึ้น','More wastewater is treated; canal water quality improves'),
+   B('ร้อยละของน้ำเสียชุมชนที่ได้รับการบำบัดก่อนปล่อยสู่แหล่งน้ำ','% of municipal wastewater treated before discharge')],
+  traps:[{x:B('ร้อยละความสำเร็จของการก่อสร้างระบบบำบัด','% completion of treatment plant construction'),why:B('กับดัก 100%: สร้างเสร็จแต่อาจยังไม่เดินระบบ หรือรับน้ำเสียได้ไม่ครบ','The 100% trap: built ≠ operating or fully connected')},
+         {sdg:'7.2',why:B('SDG 7.2 คือพลังงานหมุนเวียน','7.2 is renewable energy')}]},
+ {theme:B('ที่อยู่อาศัยชุมชนแออัด','Informal settlements'),icon:'🏚️',sdg:'11.1',c:[
+   B('ชุมชนริมทางรถไฟ 600 ครัวเรือนไม่มีความมั่นคงในที่ดินและขาดน้ำประปา','600 railway-side households lack land tenure and piped water'),
+   B('ทำโครงการบ้านมั่นคงร่วมกับชุมชนและ พอช.','Run a secure-housing programme with communities and CODI'),
+   B('600 ครัวเรือนได้สัญญาเช่าที่ดินระยะยาวและเชื่อมต่อน้ำประปา','600 households get long-term leases and piped water'),
+   B('ครัวเรือนมีที่อยู่อาศัยมั่นคงและเข้าถึงบริการพื้นฐาน','Households have secure housing and basic services'),
+   B('ร้อยละของครัวเรือนที่อาศัยในชุมชนแออัดหรือไม่มีความมั่นคงในการอยู่อาศัย','% of households in informal settlements or insecure housing')],
+  traps:[{x:B('จำนวนครั้งที่ประชุมกับชุมชน','Number of community meetings held'),why:B('กับดักกิจกรรม: ประชุมบ่อยไม่ได้แปลว่าคนมีบ้านมั่นคงขึ้น','Activity trap: meetings ≠ secure housing')},
+         {sdg:'11.7',why:B('SDG 11.7 คือพื้นที่สีเขียวและพื้นที่สาธารณะ','11.7 is green & public space')}]},
+ {theme:B('ความร้อนในเมือง','Urban heat'),icon:'🌡️',sdg:'13.1 & 11.7',c:[
+   B('ใจกลางเมืองร้อนกว่ารอบนอก 3–4°C ผู้สูงอายุป่วยจากความร้อนเพิ่มขึ้น','The centre is 3–4°C hotter than outskirts; heat illness among older people rises'),
+   B('ปลูกต้นไม้ให้ร่มเงาริมถนน และเปิดศูนย์คลายร้อนสำหรับกลุ่มเปราะบาง','Plant shade trees and open cooling centres for vulnerable groups'),
+   B('ต้นไม้ร่มเงาริมถนน 15 กม. และศูนย์คลายร้อน 8 แห่ง','15 km of shaded streets and 8 cooling centres'),
+   B('กลุ่มเปราะบางได้รับผลกระทบจากความร้อนน้อยลง','Vulnerable groups suffer less from heat'),
+   B('ผู้ป่วยโรคจากความร้อนต่อประชากร 100,000 คน (จำแนกตามอายุ)','Heat-related illness cases per 100,000 (by age)')],
+  traps:[{x:B('จำนวนป้ายประชาสัมพันธ์เรื่องคลื่นความร้อน','Number of heatwave awareness signs'),why:B('กับดักกิจกรรม: ติดป้ายแล้วไม่ได้บอกว่าคนป่วยน้อยลง','Activity trap: signs ≠ fewer people falling ill')},
+         {sdg:'12.5',why:B('SDG 12.5 คือการลดขยะ','12.5 is waste reduction')}]},
+ {theme:B('การมีส่วนร่วม','Participation'),icon:'🗳️',sdg:'16.7 & 11.3',c:[
+   B('แผนพัฒนาท้องถิ่นไม่สะท้อนความต้องการของผู้หญิง เยาวชน และคนพิการ','The local plan does not reflect the needs of women, youth and PWD'),
+   B('จัดเวทีประชาคมแยกกลุ่มและเปิดช่องทางเสนอโครงการออนไลน์','Hold group-specific forums and open an online proposal channel'),
+   B('เวทีกลุ่มเฉพาะ 12 ครั้ง และระบบรับข้อเสนอออนไลน์','12 group-specific forums and an online proposal system'),
+   B('ข้อเสนอจากกลุ่มที่เคยไม่มีเสียงถูกนำไปใช้ในแผนมากขึ้น','More proposals from previously unheard groups make it into the plan'),
+   B('ร้อยละของข้อเสนอที่ถูกบรรจุในแผนพัฒนาท้องถิ่น จำแนกตามกลุ่มผู้เสนอ','% of proposals included in the local plan, by proposer group')],
+  traps:[{x:B('จำนวนผู้เข้าร่วมเวทีประชาคม','Number of forum participants'),why:B('เป็นตัวนับ Output นับคนที่มา แต่ไม่รู้ว่าเสียงของเขามีผลต่อแผนหรือไม่','An output count: attendance ≠ influence on the plan')},
+         {sdg:'3.6',why:B('SDG 3.6 คืออุบัติเหตุทางถนน','3.6 is road safety')}]},
+ {theme:B('ความปลอดภัยทางถนน','Road safety'),icon:'🚸',sdg:'3.6 & 11.2',c:[
+   B('อุบัติเหตุหน้าโรงเรียนสูง เด็กและผู้สูงอายุบาดเจ็บบ่อย','Frequent crashes near schools; children and older people often hurt'),
+   B('ทำโซนปลอดภัยหน้าโรงเรียน: ทางม้าลายยกระดับ และจำกัดความเร็ว 30 กม./ชม.','Create school safety zones: raised crossings and a 30 km/h limit'),
+   B('โซนปลอดภัยครบ 15 โรงเรียน','Safety zones at all 15 schools'),
+   B('รถชะลอความเร็ว คนเดินเท้าข้ามถนนได้ปลอดภัย อุบัติเหตุลดลง','Vehicles slow down, pedestrians cross safely, crashes fall'),
+   B('ผู้เสียชีวิตและบาดเจ็บสาหัสจากอุบัติเหตุทางถนนต่อประชากร 100,000 คน','Road deaths and serious injuries per 100,000 population')],
+  traps:[{x:B('จำนวนกล้อง CCTV ที่ติดตั้ง','Number of CCTV cameras installed'),why:B('เป็น Output ติดกล้องแล้วไม่ได้บอกว่าอุบัติเหตุลดลงหรือไม่','An output: cameras installed ≠ fewer crashes')},
+         {sdg:'6.3',why:B('SDG 6.3 คือคุณภาพน้ำและน้ำเสีย','6.3 is water quality and wastewater')}]},
+];
+const CHAINS=CH_RAW.map((r,ci)=>({theme:r.theme,icon:r.icon,cards:[
+  ...r.c.map((x,i)=>({id:`c${ci}_${i}`,s:i,th:x.th,en:x.en})),
+  {id:`c${ci}_5`,s:5,sdg:r.sdg,th:'SDG '+r.sdg,en:'SDG '+r.sdg},
+  ...r.traps.map((tp,k)=>tp.sdg?{id:`c${ci}_t${k}`,s:-1,sdg:tp.sdg,th:'SDG '+tp.sdg,en:'SDG '+tp.sdg,trap:tp.why}:{id:`c${ci}_t${k}`,s:-1,th:tp.x.th,en:tp.x.en,trap:tp.why})]}));
+const cardHTML=(c,cls,attrs)=>`<div class="gc ${cls||''}" ${attrs||''}>${c.sdg?chips(c.sdg):esc(t(c))}</div>`;
+const L1={
+  n:2,size:()=>CHAINS.length,time:120,color:'#8a5cc2',
+  title:B('เรียง Results Chain','Build the Results Chain'),learnT:B('Output ต่างจาก Outcome อย่างไร','Output vs. Outcome'),
+  intro:B('เรียงการ์ดจากปัญหาเมืองไปจนถึง SDG Target ให้เป็นเหตุเป็นผล ทุกห่วงโซ่มีการ์ดหลอก 2 ใบ ระวังให้ดี!','Arrange cards from urban problem to SDG Target in a logical chain. Every chain hides 2 trap cards!'),
+  init(k){const list=draw(CHAINS.length,k);return {list,sub:0,placed:Array(6).fill(null),sel:null,order:shuffle(CHAINS[list[0]].cards.map(c=>c.id)),checked:false,correct:0}},
+  render(el){
+    const ls=S.ls,ch=CHAINS[ls.list[ls.sub]],byId=id=>ch.cards.find(c=>c.id===id),inSlot=new Set(ls.placed.filter(Boolean));
+    let h=`<h3>${ch.icon} ${t(ch.theme)} <span class="subcount">${ls.sub+1}/${ls.list.length}</span></h3><p class="small muted">${t(U.tapHint)}</p><div class="chain">`;
+    SLOTS.forEach((s,i)=>{const pid=ls.placed[i],c=pid?byId(pid):null;let cls='';
+      if(ls.checked)cls=c&&c.s===i?'ok':'bad';else if(ls.sel)cls='target';
+      h+=`<div class="slot ${cls}" onclick="L1.slotClick(${i})" ondragover="event.preventDefault();this.classList.add('hover')" ondragleave="this.classList.remove('hover')" ondrop="L1.drop(event,${i})">
+        <span class="sl" style="background:${s.c}">${t(s.l)}</span><span class="sh">${t(s.h)}</span>${c?cardHTML(c,'inslot',`onclick="event.stopPropagation();L1.unplace(${i})"`):''}</div>`});
+    h+=`</div>`;
+    if(!ls.checked){
+      h+=`<div class="pool" ondragover="event.preventDefault()" ondrop="L1.dropPool(event)">${ls.order.filter(id=>!inSlot.has(id)).map(id=>cardHTML(byId(id),ls.sel===id?'sel':'',`draggable="true" ondragstart="S.drag='${id}'" onclick="L1.pick('${id}')"`)).join('')}</div>
+      <div class="actions"><button class="btn" onclick="L1.check()">${t(U.check)}</button><button class="btn ghost" onclick="L1.clear()">${t(U.reset)}</button></div>`;
+    }else{
+      const okAt=i=>{const c=ls.placed[i]&&byId(ls.placed[i]);return c&&c.s===i};
+      const n=SLOTS.filter((_,i)=>okAt(i)).length,wrong=SLOTS.map((s,i)=>({s,i})).filter(({i})=>!okAt(i));
+      h+=`<div class="fb ${n===6?'ok':'warn'}"><b>${n}/6 ${TH()?'ช่องถูกต้อง':'slots correct'}</b>`;
+      if(wrong.length)h+=`<ul>${wrong.map(({s,i})=>{const c=ch.cards.find(x=>x.s===i);return `<li><b>${t(s.l)}</b>: ${c.sdg?chips(c.sdg):esc(t(c))}</li>`}).join('')}</ul>`;
+      h+=`<p style="margin:10px 0 0"><b>${TH()?'การ์ดหลอก':'Trap cards'}:</b></p><ul>${ch.cards.filter(c=>c.s===-1).map(c=>`<li><b>${c.sdg?chips(c.sdg):esc(t(c))}</b> — ${t(c.trap)}</li>`).join('')}</ul>
+        <p class="small" style="margin:8px 0 0">💡 ${TH()?'Output คือสิ่งที่เทศบาลส่งมอบ ส่วน Outcome คือการเปลี่ยนแปลงที่เกิดกับประชาชน ตัวชี้วัดในแผนควรวัด Outcome ให้ได้':'Outputs are what the city delivers; outcomes are changes for people. Plan indicators should capture outcomes.'}</p></div>`;
+      if(!ls.done)h+=`<div class="actions">${ls.sub<ls.list.length-1?`<button class="btn" onclick="L1.nextSub()">${t(U.nextChain)}</button>`:`<button class="btn green" onclick="finishLevel(Math.round(S.ls.correct/(6*S.ls.list.length)*100))">${t(U.finishLevel)}</button>`}</div>`;
+    }
+    el.innerHTML=h},
+  pick(id){S.ls.sel=S.ls.sel===id?null:id;render()},
+  place(id,i){const ls=S.ls,p=ls.placed.indexOf(id);if(p>-1)ls.placed[p]=null;ls.placed[i]=id;ls.sel=null;render()},
+  slotClick(i){if(!S.ls.checked&&S.ls.sel)this.place(S.ls.sel,i)},
+  drop(e,i){e.preventDefault();if(S.drag&&!S.ls.checked)this.place(S.drag,i);S.drag=null},
+  dropPool(e){e.preventDefault();const i=S.ls.placed.indexOf(S.drag);if(i>-1){S.ls.placed[i]=null;render()}S.drag=null},
+  unplace(i){if(!S.ls.checked){S.ls.placed[i]=null;render()}},
+  clear(){S.ls.placed=Array(6).fill(null);S.ls.sel=null;render()},
+  check(){const ls=S.ls;if(ls.placed.some(p=>!p)){toast(t(U.needAll));return}
+    const ch=CHAINS[ls.list[ls.sub]];ls.correct+=ls.placed.filter((id,i)=>ch.cards.find(c=>c.id===id).s===i).length;ls.checked=true;render()},
+  nextSub(){const ls=S.ls;ls.sub++;ls.placed=Array(6).fill(null);ls.sel=null;ls.checked=false;ls.order=shuffle(CHAINS[ls.list[ls.sub]].cards.map(c=>c.id));render();window.scrollTo(0,0)},
+};
+
+/* ================= MISSION 2: PICK THE INDICATOR (10) ================= */
+const O=(th,en,wth,wen,ok)=>({th,en,why:B(wth,wen),ok:!!ok});
+const QS=[
+ {obj:B('เพิ่มการเข้าถึงระบบขนส่งสาธารณะของประชาชนทุกกลุ่ม','Improve access to public transport for everyone'),sdg:'11.2',opts:[
+  O('จำนวนรถโดยสารที่เทศบาลจัดซื้อ','Number of buses procured','เป็น Output มีรถมากขึ้นไม่ได้แปลว่าคนเข้าถึงได้ ถ้าเส้นทางไม่ผ่านชุมชน','An output: more buses ≠ access if routes miss communities'),
+  O('ร้อยละของประชากรที่อยู่ในระยะเดินเท้า 500 ม. จากจุดจอดรถสาธารณะ จำแนกตามเพศ อายุ และความพิการ','% of population within 500 m walk of a stop, by sex, age and disability','วัดการเข้าถึงจริง สอดคล้องกับ SDG 11.2.1 และจำแนกกลุ่มประชากรได้','Measures real access, aligned with SDG 11.2.1, disaggregated',1),
+  O('ร้อยละความสำเร็จของโครงการพัฒนาระบบขนส่ง','% completion of the transport project','กับดัก 100%: โครงการเสร็จไม่ได้แปลว่าปัญหาการเดินทางหมดไป','The 100% trap: finishing a project does not solve mobility'),
+  O('ประชาชนเดินทางสะดวกขึ้น','People travel more conveniently','กว้างเกินไป วัดไม่ได้ ไม่มีสูตรคำนวณหรือแหล่งข้อมูล','Too vague: no formula or data source')]},
+ {obj:B('ประชาชนทุกคนเข้าถึงพื้นที่สีเขียวสาธารณะได้','Everyone can reach public green space'),sdg:'11.7',opts:[
+  O('จำนวนต้นไม้ที่ปลูกในวันสิ่งแวดล้อมโลก','Trees planted on World Environment Day','กับดักกิจกรรม: ปลูกต้นไม้แล้ว แต่ไม่รู้ว่าคนเข้าถึงพื้นที่สีเขียวได้มากขึ้นหรือไม่','Activity trap: says nothing about access'),
+  O('งบประมาณที่ใช้ปรับปรุงสวนสาธารณะ','Budget spent on park upgrades','เป็น Input บอกว่าใช้เงินไปเท่าไร ไม่ได้บอกผลลัพธ์','An input: shows spending, not results'),
+  O('ร้อยละของประชากรที่อาศัยอยู่ในระยะ 400 ม. จากพื้นที่สีเขียวสาธารณะ จำแนกตามชุมชน','% of population within 400 m of public green space, by community','วัดการเข้าถึงจริงด้วย GIS และเห็นว่าชุมชนไหนยังขาด (SDG 11.7)','Measurable with GIS; shows which communities lack access (SDG 11.7)',1),
+  O('ความพึงพอใจของผู้ใช้สวนสาธารณะ 95%','95% satisfaction among park users','กับดักค่าเฉลี่ย: ถามเฉพาะคนที่มาใช้สวนแล้ว คนที่เข้าไม่ถึงไม่ถูกนับ','Average trap: only current users are asked')]},
+ {obj:B('ลดน้ำเสียที่ปล่อยลงแม่น้ำและคลอง','Reduce wastewater discharged into rivers and canals'),sdg:'6.3',opts:[
+  O('ร้อยละของน้ำเสียชุมชนที่ได้รับการบำบัดก่อนปล่อยสู่แหล่งน้ำ','% of municipal wastewater safely treated before discharge','วัดผลลัพธ์โดยตรง สอดคล้องกับ SDG 6.3.1 และคำนวณจากข้อมูลระบบบำบัดได้','Directly measures the outcome, aligned with SDG 6.3.1',1),
+  O('จำนวนป้ายรณรงค์ไม่ทิ้งขยะลงคลอง','Number of “keep canals clean” signs','กับดักกิจกรรม: ไม่สะท้อนปริมาณน้ำเสีย','Activity trap: says nothing about wastewater'),
+  O('แม่น้ำสะอาดขึ้น','The river becomes cleaner','เป็นเป้าหมาย ไม่ใช่ตัวชี้วัด ต้องระบุว่าวัดด้วยอะไร','A goal, not an indicator'),
+  O('จำนวนบ่อบำบัดน้ำเสียที่ก่อสร้างแล้วเสร็จ','Number of treatment ponds completed','เป็น Output สร้างเสร็จแต่อาจยังไม่ได้เดินระบบ','An output: built ≠ operating')]},
+ {obj:B('ประชาชนมีส่วนร่วมในการวางแผนเมืองอย่างแท้จริง','Citizens meaningfully shape city planning'),sdg:'16.7',opts:[
+  O('จำนวนเวทีประชาคมที่จัด','Number of public forums held','กับดักกิจกรรม: จัดเวทีบ่อยแต่อาจไม่มีผลต่อการตัดสินใจ','Activity trap: many forums may change nothing'),
+  O('ร้อยละของข้อเสนอจากเวทีประชาคมที่ถูกบรรจุในแผนพัฒนาท้องถิ่น จำแนกตามกลุ่มผู้เสนอ','% of forum proposals included in the local plan, by proposer group','วัดว่าเสียงประชาชนมีผลต่อแผนจริง และเห็นว่ากลุ่มไหนยังไม่ถูกรับฟัง (SDG 11.3, 16.7)','Measures real influence and which groups are unheard (SDG 11.3, 16.7)',1),
+  O('จำนวนผู้เข้าร่วมเวทีประชาคม','Number of forum participants','เป็น Output นับคนที่มา แต่ไม่รู้ว่าใครมา และความเห็นถูกนำไปใช้หรือไม่','An output: counts attendance, not influence'),
+  O('ประชาชนรู้สึกมีส่วนร่วมมากขึ้น','Citizens feel more involved','วัดยาก ต้องกำหนดวิธีสำรวจ Baseline และกลุ่มตัวอย่างก่อน','Hard to measure without a defined survey and baseline')]},
+ {obj:B('ลดการเสียชีวิตจากอุบัติเหตุทางถนน','Reduce road traffic deaths'),sdg:'3.6',opts:[
+  O('จำนวนด่านตรวจช่วงเทศกาล','Number of festival checkpoints','กับดักกิจกรรม: ตั้งด่านมากไม่ได้บอกว่าคนตายน้อยลง','Activity trap: checkpoints ≠ fewer deaths'),
+  O('ผู้เสียชีวิตจากอุบัติเหตุทางถนนต่อประชากร 100,000 คน จำแนกตามอายุและประเภทผู้ใช้ถนน','Road deaths per 100,000, by age and road-user type','วัดผลลัพธ์โดยตรง (SDG 3.6.1) และเห็นว่ากลุ่มไหนเสี่ยง เช่น ผู้ขับขี่จักรยานยนต์วัยรุ่น','Direct outcome (SDG 3.6.1); shows high-risk groups such as young motorcyclists',1),
+  O('จำนวนกล้อง CCTV ที่ติดตั้ง','Number of CCTV cameras installed','เป็น Output ไม่ได้บอกว่าถนนปลอดภัยขึ้น','An output: cameras ≠ safer roads'),
+  O('ถนนในเมืองปลอดภัยขึ้น','City roads become safer','กว้างเกินไป ไม่มีหน่วยวัด','Too vague: no unit of measurement')]},
+ {obj:B('ลดมลพิษฝุ่น PM2.5 ในเมือง','Reduce PM2.5 pollution in the city'),sdg:'11.6',opts:[
+  O('จำนวนหน้ากากอนามัยที่แจก','Number of masks distributed','ช่วยป้องกันคน แต่ไม่ได้ลดฝุ่น','Protects people but does not reduce pollution'),
+  O('จำนวนวันที่ค่า PM2.5 เฉลี่ย 24 ชม. เกินมาตรฐานต่อปี (จากสถานีตรวจวัด)','Days per year with 24-hr PM2.5 above standard (monitoring stations)','วัดคุณภาพอากาศจริงจากข้อมูลที่ตรวจสอบได้ สอดคล้องกับ SDG 11.6.2','Measures actual air quality with verifiable data (SDG 11.6.2)',1),
+  O('ร้อยละความสำเร็จของแผนปฏิบัติการลดฝุ่น','% completion of the dust action plan','กับดัก 100%: ทำแผนครบไม่ได้แปลว่าอากาศดีขึ้น','The 100% trap: plan completed ≠ cleaner air'),
+  O('ประชาชนพึงพอใจคุณภาพอากาศ 90%','90% of citizens satisfied with air quality','วัดการรับรู้ ไม่ใช่คุณภาพอากาศ และซ่อนกลุ่มเสี่ยงไว้ในค่าเฉลี่ย','Measures perception, not air quality; hides vulnerable groups')]},
+ {obj:B('ลดผลกระทบจากน้ำท่วมต่อประชาชน','Reduce flood impacts on people'),sdg:'11.5',opts:[
+  O('จำนวนผู้ได้รับผลกระทบโดยตรงจากน้ำท่วม ต่อประชากร 100,000 คน','People directly affected by floods per 100,000','วัดผลกระทบต่อคนโดยตรง สอดคล้องกับ SDG 11.5.1','Measures impact on people directly (SDG 11.5.1)',1),
+  O('ความยาวคลองที่ขุดลอก (กม.)','Km of canals dredged','เป็น Output ขุดลอกแล้วอาจยังท่วมถ้าปัญหาอยู่ที่ทางระบายน้ำ','An output: dredging may not stop floods'),
+  O('งบประมาณบรรเทาน้ำท่วม','Flood relief budget','เป็น Input ใช้เงินมากอาจแปลว่าเสียหายมากด้วยซ้ำ','An input: more spending may even mean more damage'),
+  O('จำนวนครั้งที่ซ้อมอพยพ','Number of evacuation drills','กับดักกิจกรรม: สำคัญ แต่ไม่ได้วัดผลกระทบ','Activity trap: useful, but not an impact measure')]},
+ {obj:B('ครัวเรือนรายได้น้อยมีที่อยู่อาศัยที่มั่นคง','Low-income households have secure housing'),sdg:'11.1',opts:[
+  O('จำนวนบ้านที่ได้รับการซ่อมแซม','Number of houses repaired','เป็น Output บ้านซ่อมแล้วแต่อาจยังถูกไล่ที่ได้','An output: repaired homes may still face eviction'),
+  O('ร้อยละของครัวเรือนที่อาศัยในชุมชนแออัดหรือไม่มีความมั่นคงในการอยู่อาศัย','% of households in informal settlements or insecure housing','วัดผลลัพธ์ด้านความมั่นคง สอดคล้องกับ SDG 11.1.1','Outcome on security of tenure, aligned with SDG 11.1.1',1),
+  O('จำนวนครั้งที่ประชุมคณะกรรมการชุมชน','Number of community committee meetings','กับดักกิจกรรม','Activity trap'),
+  O('ชุมชนน่าอยู่ขึ้น','Communities become more liveable','กว้างเกินไป วัดไม่ได้','Too vague')]},
+ {obj:B('ลดปริมาณขยะที่เกิดขึ้นต่อคน','Reduce waste generated per person'),sdg:'12.5',opts:[
+  O('จำนวนถังขยะที่แจกให้ชุมชน','Number of bins distributed','เป็น Output ไม่ได้บอกว่าขยะลดลง','An output: bins ≠ less waste'),
+  O('ปริมาณขยะมูลฝอยที่เกิดขึ้นต่อคนต่อวัน (กก.)','Municipal waste generated per person per day (kg)','วัดผลลัพธ์โดยตรงจากข้อมูลชั่งน้ำหนัก เมืองท่องเที่ยวควรคิดฐานประชากรรวมนักท่องเที่ยวด้วย','Direct outcome from weighbridge data; tourist cities should include visitors in the population base',1),
+  O('จำนวนกิจกรรมรณรงค์ลดพลาสติก','Number of plastic-reduction campaigns','กับดักกิจกรรม','Activity trap'),
+  O('ร้อยละความพึงพอใจต่อบริการเก็บขยะ','% satisfied with waste collection','วัดคุณภาพบริการ ไม่ได้วัดปริมาณขยะที่เกิดขึ้น','Measures service quality, not waste generation')]},
+ {obj:B('ผู้สูงอายุและคนพิการเดินทางในเมืองได้ด้วยตนเอง','Older persons and PWD can move around the city independently'),sdg:'11.2',opts:[
+  O('จำนวนทางลาดที่ก่อสร้าง','Number of ramps built','เป็น Output ทางลาดอาจไม่เชื่อมต่อกันเป็นเส้นทาง','An output: ramps may not form a connected route'),
+  O('ร้อยละของผู้สูงอายุและคนพิการที่เดินทางไปยังบริการที่จำเป็นได้ด้วยตนเอง (จากการสำรวจ)','% of older persons and PWD who can reach essential services independently (survey)','วัดผลลัพธ์ที่เกิดกับกลุ่มเป้าหมายโดยตรง','Measures the outcome for the target group directly',1),
+  O('จำนวนผู้สูงอายุที่เข้าร่วมโรงเรียนผู้สูงอายุ','Number of elders attending elderly school','ไม่เกี่ยวกับการเดินทาง และเป็นตัวนับกิจกรรม','Unrelated to mobility; an activity count'),
+  O('ความพึงพอใจของผู้สูงอายุที่มารับบริการที่สำนักงานเทศบาล 95%','95% satisfaction among elders visiting the municipal office','กับดักค่าเฉลี่ย: ถามเฉพาะคนที่มาถึงสำนักงานได้ คนที่ออกจากบ้านไม่ได้จะไม่ถูกนับ','Average trap: only those who could get there are asked')]},
+];
+const L2={
+  n:2,size:()=>QS.length,time:45,color:'#2e8b57',
+  title:B('เลือกตัวชี้วัดที่ใช่','Pick the Right Indicator'),learnT:B('การเลือกตัวชี้วัดและกับดักที่พบบ่อย','Indicator selection & common traps'),
+  intro:B('เลือกตัวชี้วัดที่วัดผลลัพธ์ของเป้าหมายได้ดีที่สุด ระวังกับดัก: นับกิจกรรม ความสำเร็จ 100% ค่าเฉลี่ย และตัวชี้วัดที่กว้างเกินไป','Choose the indicator that best measures the outcome. Beware of activity, 100%, average and vague-indicator traps.'),
+  init(k){const list=draw(QS.length,k);return {list,q:0,ans:null,correct:0,orders:list.map(i=>shuffle(QS[i].opts.map((_,j)=>j)))}},
+  render(el){const ls=S.ls,q=QS[ls.list[ls.q]],ord=ls.orders[ls.q];
+    let h=`<div class="small muted">${t(U.q)} ${ls.q+1}/${ls.list.length}</div><div class="muted small" style="margin-top:6px">${t(U.objective)} ${chip(q.sdg)}</div>
+      <div class="objective">${t(q.obj)}</div><p style="margin:8px 0 0">${t(U.pickBest)}</p><div class="opts">`;
+    ord.forEach((oi,k)=>{const o=q.opts[oi];let cls='';if(ls.ans!=null){if(o.ok)cls='ok';else if(oi===ls.ans)cls='bad'}
+      h+=`<button class="opt ${cls}" ${ls.ans!=null?'disabled':''} onclick="L2.choose(${oi})"><span class="lt">${LET[k]}</span><span>${esc(t(o))}${ls.ans!=null?`<div class="small" style="margin-top:4px">${o.ok?'✅':'⚠️'} ${t(o.why)}</div>`:''}</span></button>`});
+    h+=`</div>`;
+    if(ls.ans!=null){const ok=q.opts[ls.ans].ok;
+      h+=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?t(U.correct):t(U.wrong)}</b></div>`;
+      if(!ls.done)h+=`<div class="actions">${ls.q<ls.list.length-1?`<button class="btn" onclick="L2.next()">${t(U.nextQ)}</button>`:`<button class="btn green" onclick="finishLevel(Math.round(S.ls.correct/S.ls.list.length*100))">${t(U.finishLevel)}</button>`}</div>`}
+    el.innerHTML=h},
+  choose(oi){const ls=S.ls;if(ls.ans!=null)return;ls.ans=oi;if(QS[ls.list[ls.q]].opts[oi].ok)ls.correct++;render()},
+  next(){S.ls.q++;S.ls.ans=null;render()},
+};
+
+/* ================= GENERIC MATCHER ================= */
+function matchRender(cfg){
+  const ls=S.ls,rmap=Object.fromEntries(cfg.right.map(r=>[r.id,r])),usedR=new Set(Object.values(ls.pairs));
+  let h=`<p class="small muted">${t(cfg.hint)}</p><div class="match"><div><h3>${t(cfg.lTitle)}</h3>`;
+  cfg.left.forEach(l=>{const a=ls.pairs[l.id];let cls=ls.selL===l.id?'sel':'';if(ls.checked)cls=cfg.isOk(l,a)?'ok':'bad';
+    h+=`<button class="mi ${cls}" onclick="matchPickL('${l.id}')">${esc(t(l))}<br>
+      <span class="asg ${a?'':'none'}">→ ${a?cfg.rShort(rmap[a]):(TH()?'ยังไม่จับคู่':'not matched')}</span>
+      ${ls.checked&&!cfg.isOk(l,a)?`<div class="small" style="margin-top:4px">✅ ${cfg.rShort(rmap[l.ans]||{id:l.ans,th:l.ans,en:l.ans})}</div>`:''}
+      ${ls.checked&&l.why?`<div class="small muted" style="margin-top:4px">${t(l.why)}</div>`:''}</button>`});
+  h+=`</div><div><h3>${t(cfg.rTitle)}</h3>`;
+  cfg.right.forEach(r=>{h+=`<button class="mi ${usedR.has(r.id)&&!cfg.reuse?'used':''}" onclick="matchPickR('${r.id}')">${cfg.rLabel(r)}</button>`});
+  return h+`</div></div>`;
+}
+function matchPickL(id){const ls=S.ls;if(ls.checked)return;if(ls.pairs[id]&&ls.selL!==id&&!ls.selL){delete ls.pairs[id];render();return}ls.selL=ls.selL===id?null:id;render()}
+function matchPickR(rid){const ls=S.ls;if(ls.checked||!ls.selL)return;if(!LEVELS[S.li].reuse){for(const k in ls.pairs)if(ls.pairs[k]===rid)delete ls.pairs[k]}ls.pairs[ls.selL]=rid;ls.selL=null;render()}
+
+/* ================= MISSION 3: SDG TARGET MATCH (10) ================= */
+const TARGETS=[
+ {id:'11.1',...B('ที่อยู่อาศัยและบริการพื้นฐานที่เพียงพอ ปลอดภัย ราคาเหมาะสม และยกระดับชุมชนแออัด','Adequate, safe, affordable housing and basic services; upgrade slums')},
+ {id:'11.2',...B('ระบบขนส่งที่ปลอดภัย ราคาเหมาะสม เข้าถึงได้ และยั่งยืนสำหรับทุกคน','Safe, affordable, accessible, sustainable transport for all')},
+ {id:'11.5',...B('ลดผู้เสียชีวิต ผู้ได้รับผลกระทบ และความสูญเสียจากภัยพิบัติ รวมถึงภัยที่เกี่ยวกับน้ำ','Reduce deaths, people affected and losses from disasters, incl. water-related')},
+ {id:'11.6',...B('ลดผลกระทบสิ่งแวดล้อมต่อหัวของเมือง โดยเฉพาะคุณภาพอากาศและการจัดการขยะ','Reduce per-capita environmental impact of cities, esp. air quality and waste')},
+ {id:'11.7',...B('การเข้าถึงพื้นที่สีเขียวและพื้นที่สาธารณะที่ปลอดภัยและครอบคลุมสำหรับทุกคน','Universal access to safe, inclusive green and public spaces')},
+ {id:'12.5',...B('ลดการเกิดของเสียอย่างมากผ่านการป้องกัน ลด ใช้ซ้ำ และรีไซเคิล','Substantially reduce waste via prevention, reduction, recycling and reuse')},
+ {id:'16.7',...B('การตัดสินใจที่ตอบสนอง ครอบคลุม มีส่วนร่วม และเป็นตัวแทนของประชาชนทุกระดับ','Responsive, inclusive, participatory, representative decision-making')},
+ {id:'6.3',...B('ปรับปรุงคุณภาพน้ำ ลดมลพิษ และลดสัดส่วนน้ำเสียที่ไม่ผ่านการบำบัด','Improve water quality, reduce pollution, halve untreated wastewater')},
+ {id:'3.6',...B('ลดการเสียชีวิตและบาดเจ็บจากอุบัติเหตุทางถนน','Reduce road traffic deaths and injuries')},
+ {id:'13.1',...B('เสริมความยืดหยุ่นและขีดความสามารถในการปรับตัวต่อภัยจากสภาพภูมิอากาศ','Strengthen resilience and adaptive capacity to climate-related hazards')},
+];
+const DECOYS=[
+ {id:'7.2',...B('เพิ่มสัดส่วนพลังงานหมุนเวียน','Increase the share of renewable energy')},
+ {id:'4.1',...B('เด็กทุกคนได้รับการศึกษาระดับประถมและมัธยมที่มีคุณภาพ','All children complete quality primary and secondary education')},
+ {id:'2.1',...B('ยุติความหิวโหย ทุกคนเข้าถึงอาหารที่ปลอดภัยและเพียงพอ','End hunger; access to safe, sufficient food for all')},
+ {id:'15.1',...B('อนุรักษ์และฟื้นฟูระบบนิเวศบนบกและน้ำจืด','Conserve and restore terrestrial and freshwater ecosystems')},
+];
+const PROBLEMS=[
+ {id:'p1',ans:'11.5',alt:['13.1'],...B('🌊 น้ำท่วมซ้ำซากในชุมชนริมคลอง','🌊 Recurrent flooding in canal-side communities'),why:B('ภัยที่เกี่ยวกับน้ำอยู่ใน 11.5 (เชื่อมกับ 13.1 ได้ด้วย)','Water-related disasters: 11.5 (also 13.1)')},
+ {id:'p2',ans:'11.2',...B('🚌 ขนส่งสาธารณะไม่ทั่วถึง ผู้สูงอายุและคนพิการใช้งานไม่ได้','🚌 Patchy public transport, inaccessible to older persons and PWD'),why:B('11.2 ระบุถึงกลุ่มเปราะบางไว้โดยตรง','11.2 explicitly mentions vulnerable groups')},
+ {id:'p3',ans:'11.7',...B('🌳 พื้นที่สีเขียวเพียง 4 ตร.ม./คน','🌳 Only 4 m² of green space per person'),why:B('การเข้าถึงพื้นที่สีเขียวและพื้นที่สาธารณะคือ 11.7 (15.1 คือระบบนิเวศป่าและน้ำจืด ไม่ใช่สวนในเมือง)','Access to green/public space is 11.7 (15.1 is ecosystems, not urban parks)')},
+ {id:'p4',ans:'11.6',...B('😷 ค่าฝุ่น PM2.5 เกินมาตรฐานช่วงหน้าแล้ง','😷 PM2.5 exceeds standards in the dry season'),why:B('คุณภาพอากาศในเมืองอยู่ใน 11.6 (ตัวชี้วัด 11.6.2)','Urban air quality: 11.6 (indicator 11.6.2)')},
+ {id:'p5',ans:'12.5',alt:['11.6'],...B('♻️ ขยะถูกนำกลับมาใช้ประโยชน์เพียง 15%','♻️ Only 15% of waste is recovered'),why:B('การลด ใช้ซ้ำ รีไซเคิลคือ 12.5 (การจัดการขยะเชื่อมกับ 11.6 ได้ด้วย)','Reduce/reuse/recycle: 12.5 (waste management also 11.6)')},
+ {id:'p6',ans:'16.7',...B('🗳️ ประชาชนไม่มีส่วนร่วมในการตัดสินใจของเมือง','🗳️ Citizens have no say in city decisions'),why:B('การตัดสินใจแบบมีส่วนร่วมคือ 16.7 (และ 11.3 สำหรับการวางแผนเมือง)','Participatory decision-making: 16.7 (and 11.3 for planning)')},
+ {id:'p7',ans:'11.1',...B('🏚️ ชุมชนแออัดขาดความมั่นคงในที่อยู่อาศัยและบริการพื้นฐาน','🏚️ Informal settlements lack secure housing and basic services'),why:B('ที่อยู่อาศัยและการยกระดับชุมชนแออัดคือ 11.1','Housing and slum upgrading: 11.1')},
+ {id:'p8',ans:'6.3',...B('🚱 น้ำเสียจากครัวเรือนไหลลงคลองโดยไม่ผ่านการบำบัด','🚱 Household wastewater flows untreated into canals'),why:B('น้ำเสียและคุณภาพน้ำคือ 6.3 (ตัวชี้วัด 6.3.1)','Wastewater and water quality: 6.3 (indicator 6.3.1)')},
+ {id:'p9',ans:'3.6',alt:['11.2'],...B('🚸 อุบัติเหตุหน้าโรงเรียนสูง เด็กบาดเจ็บบ่อย','🚸 Frequent crashes near schools; children often hurt'),why:B('การเสียชีวิตและบาดเจ็บจากอุบัติเหตุทางถนนคือ 3.6 (ความปลอดภัยของระบบขนส่งเชื่อมกับ 11.2)','Road deaths/injuries: 3.6 (transport safety links to 11.2)')},
+ {id:'p10',ans:'13.1',...B('🌡️ คลื่นความร้อนรุนแรงขึ้นทุกปี ผู้สูงอายุป่วยจากความร้อน','🌡️ Heatwaves worsen yearly; older people fall ill from heat'),why:B('การปรับตัวต่อภัยจากสภาพภูมิอากาศคือ 13.1','Adapting to climate hazards: 13.1')},
+];
+const L3={
+  n:7,size:()=>PROBLEMS.length,time:26,color:'#19486A',reuse:true,
+  title:B('จับคู่ปัญหากับ SDG Target','Match Problems to SDG Targets'),learnT:B('SDG Localization — เชื่อมถึงระดับ Target ไม่ใช่แค่ Goal','SDG localization — link to Targets, not just Goals'),
+  intro:B('จับคู่ปัญหาของเมืองกับ SDG Target ที่ตรงที่สุด มี Target หลอกปนอยู่ 2 ใบ ใช้ Target เดิมซ้ำได้ ในชีวิตจริงปัญหาหนึ่งเชื่อมได้หลาย Target เกมนี้จึงนับคะแนนให้ทั้ง Target หลักและ Target รองที่สมเหตุสมผล','Match each problem to its closest SDG Target. Two decoys are mixed in; targets can be reused. Real problems link to several targets, so reasonable secondary targets also score.'),
+  init(k){const list=draw(PROBLEMS.length,k).map(i=>PROBLEMS[i].id);const need=new Set(list.map(id=>PROBLEMS.find(p=>p.id===id).ans));
+    const dec=shuffle(DECOYS).slice(0,2);const tg=shuffle([...TARGETS.filter(x=>need.has(x.id)),...dec]);
+    return {list,tg:tg.map(x=>x.id),dec:dec.map(x=>x.id),pairs:{},selL:null,checked:false}},
+  isOk:(p,a)=>a===p.ans||(p.alt||[]).includes(a),
+  cfg(){const ls=S.ls,all=[...TARGETS,...DECOYS];return {left:ls.list.map(id=>PROBLEMS.find(p=>p.id===id)),right:ls.tg.map(id=>all.find(x=>x.id===id)),reuse:true,isOk:this.isOk,
+    hint:B('แตะปัญหาทางซ้าย แล้วแตะ Target ทางขวา (แตะปัญหาที่จับคู่แล้วเพื่อยกเลิก)','Tap a problem, then a target (tap a matched problem to clear it)'),
+    lTitle:B('ปัญหาของเมือง','City problems'),rTitle:B('SDG Targets','SDG Targets'),
+    rLabel:r=>`${chip(r.id)} <span class="small">${esc(t(r))}</span>`,rShort:r=>chip(r.id)}},
+  render(el){const ls=S.ls,c=this.cfg();let h=matchRender(c);
+    if(!ls.checked)h+=`<div class="actions"><button class="btn" onclick="L3.check()">${t(U.check)}</button></div>`;
+    else{const n=c.left.filter(p=>this.isOk(p,ls.pairs[p.id])).length;
+      h+=`<div class="fb ${n===c.left.length?'ok':'warn'}"><b>${n}/${c.left.length}</b> — ${TH()?'Target หลอก':'Decoys'}: ${ls.dec.map(chip).join(' ')} 💡 ${TH()?'ตัวชี้วัดระดับเมืองไม่จำเป็นต้องเหมือน Global SDG Indicator ทุกตัว แต่ต้องอธิบายความเชื่อมโยงกับ Target ได้':'City indicators need not copy global SDG indicators, but must explain the link to a Target.'}</div>`}
+    el.innerHTML=h},
+  check(){const ls=S.ls;if(Object.keys(ls.pairs).length<ls.list.length){toast(t(U.needAll));return}
+    ls.checked=true;const L=this.cfg().left;finishLevel(Math.round(L.filter(p=>this.isOk(p,ls.pairs[p.id])).length/L.length*100))},
+};
+
+/* ================= MISSION 4: INDICATOR PASSPORT (10) ================= */
+const G={
+  unknown:B('ยังไม่ทราบ — ค่อยเก็บข้อมูลตอนจบโครงการ','Unknown — collect at project end'),good:B('อยู่ในระดับดี','Good'),
+  incr:B('เพิ่มขึ้น / ลดลง (ไม่ระบุตัวเลข)','Increase / decrease (no number)'),best:B('ดีที่สุดเท่าที่ทำได้','As good as possible'),
+  sat:B('คะแนนความพึงพอใจเฉลี่ยของประชาชน','Average citizen satisfaction score'),
+  exec:B('ความเห็นของผู้บริหาร','Executives’ opinion'),social:B('ความคิดเห็นบนโซเชียลมีเดีย','Social media comments'),
+  freqW:[B('ครั้งเดียวตอนจบโครงการ','Once at project end'),B('ทุก 10 ปี','Every 10 years'),B('เมื่อผู้บริหารขอข้อมูล','Whenever executives ask')],
+  respW:[B('ทุกหน่วยงานร่วมกัน','All departments together'),B('ไม่ต้องระบุ','Not specified'),B('ที่ปรึกษาภายนอกเท่านั้น','External consultants only')],
+  disW:[B('ใช้ค่าเฉลี่ยทั้งเมืองค่าเดียว','One city-wide average'),B('จำแนกตามยี่ห้ออุปกรณ์ที่ใช้','By equipment brand'),B('ไม่ต้องจำแนก เพราะข้อมูลเยอะเกินไป','None — too much data')],
+  why:{
+    base:B('Baseline ต้องเป็นค่าตั้งต้นของตัวชี้วัดเดียวกัน ในหน่วยเดียวกัน พร้อมปีที่วัด','A baseline is the starting value of the same indicator, same unit, with a year'),
+    target:B('เป้าหมายต้องมีตัวเลขและกรอบเวลา ท้าทายแต่ทำได้จริง','A target needs a number and a deadline: ambitious but realistic'),
+    calc:B('สูตรต้องได้หน่วยตรงกับชื่อตัวชี้วัด และนิยามคำสำคัญให้ชัด','The formula must yield the indicator’s unit and define key terms'),
+    src:B('ต้องเป็นข้อมูลที่ตรวจสอบได้และเก็บซ้ำได้ทุกรอบ ใช้ข้อมูลที่มีอยู่แล้วก่อน','Data must be verifiable and repeatable; use existing data first'),
+    freq:B('ความถี่ต้องพอดีกับความเร็วที่สิ่งนั้นเปลี่ยน และทันรอบแผน/งบประมาณ วัดครั้งเดียวจะปรับแผนไม่ทัน','Frequency should match how fast things change and the plan/budget cycle'),
+    resp:B('ต้องมีเจ้าภาพชัดเจน “ทุกหน่วยงาน” มักแปลว่าไม่มีใครรับผิดชอบ','Needs a clear owner; “everyone” often means no one'),
+    dis:B('การจำแนกข้อมูลทำให้เห็นกลุ่มที่ถูกทิ้งไว้ข้างหลัง (Leave No One Behind)','Disaggregation reveals who is left behind')},
+};
+const P=(o)=>o;
+const PASSPORTS=[
+ P({sdg:'11.2',obj:B('ประชาชนทุกกลุ่มเข้าถึงระบบขนส่งสาธารณะได้','Everyone can access public transport'),ind:B('ร้อยละของประชากรที่เข้าถึงระบบขนส่งสาธารณะได้สะดวก','% of population with convenient access to public transport'),
+   base:B('40% (ปี 2569)','40% (2026)'),baseW:B('รถโดยสาร 20 คัน','20 buses'),target:B('60% ภายในปี 2573','60% by 2030'),targetW:B('100% ภายในปี 2573','100% by 2030'),
+   calc:B('ประชากรที่อยู่ในระยะ 500 ม. จากจุดจอด ÷ ประชากรทั้งหมด × 100','Population within 500 m of a stop ÷ total population × 100'),calcW:[B('จำนวนป้ายรถ ÷ จำนวนถนน','Stops ÷ roads'),B('จำนวนผู้โดยสารต่อวัน','Daily passengers')],
+   src:B('แผนที่ GIS ตำแหน่งจุดจอด + ข้อมูลประชากรรายชุมชน','GIS map of stops + population by community'),srcW:B('ใบเสร็จการจัดซื้อรถโดยสาร','Bus procurement receipts'),
+   freq:B('รายปี','Annually'),resp:B('กองช่าง (งานจราจร) ร่วมกับกองยุทธศาสตร์และงบประมาณ','Engineering (traffic) with Strategy & Budget'),dis:B('เพศ อายุ ความพิการ และชุมชน','Sex, age, disability and community'),
+   note:B('"สะดวก" ต้องนิยามให้ชัด เช่น ระยะเดิน 500 ม. ตามแนวทาง SDG 11.2.1','Define “convenient”, e.g. 500 m walking distance as in SDG 11.2.1')}),
+ P({sdg:'12.5',obj:B('ลดขยะที่ต้องนำไปฝังกลบ','Reduce waste sent to landfill'),ind:B('ร้อยละของขยะมูลฝอยที่ถูกนำกลับมาใช้ประโยชน์','% of municipal solid waste recovered'),
+   base:B('15% (ปี 2569)','15% (2026)'),baseW:B('ถังแยกขยะ 8,000 ใบ','8,000 sorting bins'),target:B('35% ภายในปี 2573','35% by 2030'),targetW:B('90% ภายในปีหน้า','90% next year'),
+   calc:B('ขยะที่นำกลับมาใช้ประโยชน์ (ตัน) ÷ ขยะที่เกิดขึ้นทั้งหมด (ตัน) × 100','Waste recovered (t) ÷ total waste generated (t) × 100'),calcW:[B('ครัวเรือนที่ได้รับถัง ÷ ครัวเรือนทั้งหมด','Households with bins ÷ all households'),B('จำนวนธนาคารขยะในเมือง','Number of waste banks')],
+   src:B('ข้อมูลชั่งน้ำหนักจากสถานีขนถ่าย จุดรับซื้อ และธนาคารขยะ','Weighbridge data from transfer station, buy-back points and waste banks'),srcW:B('จำนวนถังที่จัดซื้อ','Number of bins procured'),
+   freq:B('เก็บรายเดือน สรุปรายปี','Monthly, summarised annually'),resp:B('กองสาธารณสุขและสิ่งแวดล้อม','Public Health & Environment division'),dis:B('ประเภทขยะ และชุมชน/เขต','Waste type and community/zone'),
+   note:B('ขยะที่ขายผ่านซาเล้งและร้านรับซื้อเอกชนมักหลุดจากสถิติ ควรหาทางเก็บข้อมูลส่วนนี้ด้วย','Waste sold via informal collectors is often missed; find ways to capture it')}),
+ P({sdg:'11.5',obj:B('ลดผลกระทบจากน้ำท่วม','Reduce flood impacts'),ind:B('จำนวนผู้ได้รับผลกระทบโดยตรงจากน้ำท่วม ต่อประชากร 100,000 คน','People directly affected by floods per 100,000'),
+   base:B('9,500 คน/ประชากร 100,000 (ค่าเฉลี่ย 3 ปี 2567–2569)','9,500 per 100,000 (3-yr average 2024–2026)'),baseW:B('คลองที่ขุดลอก 15 กม.','15 km of canals dredged'),
+   target:B('ลดลง 50% ภายในปี 2573 (เทียบค่าเฉลี่ย 3 ปี)','50% lower by 2030 (vs 3-yr average)'),targetW:B('ไม่มีใครได้รับผลกระทบเลยภายในปีหน้า','Nobody affected next year'),
+   calc:B('ผู้ได้รับผลกระทบโดยตรง ÷ ประชากรทั้งหมด × 100,000','People directly affected ÷ total population × 100,000'),calcW:[B('จำนวนครั้งที่น้ำท่วม','Number of flood events'),B('พื้นที่น้ำท่วม (ไร่)','Flooded area (rai)')],
+   src:B('ทะเบียนผู้ประสบภัยของงานป้องกันและบรรเทาสาธารณภัย','Disaster victim registry of the disaster prevention unit'),srcW:B('ข่าวหนังสือพิมพ์','Newspaper reports'),
+   freq:B('บันทึกทุกเหตุการณ์ สรุปรายปี','Every event, summarised annually'),resp:B('งานป้องกันและบรรเทาสาธารณภัย สำนักปลัด','Disaster prevention unit, Office of the Clerk'),dis:B('เพศ อายุ ความพิการ และชุมชน','Sex, age, disability and community'),
+   note:B('น้ำท่วมแต่ละปีไม่เท่ากัน จึงควรใช้ค่าเฉลี่ยหลายปีเป็น Baseline ไม่ใช่ปีเดียว','Floods vary year to year, so use a multi-year average baseline')}),
+ P({sdg:'11.7',obj:B('ทุกชุมชนมีพื้นที่สีเขียวใกล้บ้าน','Every community has green space nearby'),ind:B('ร้อยละของประชากรที่อาศัยอยู่ในระยะ 400 ม. จากพื้นที่สีเขียวสาธารณะ','% of population within 400 m of public green space'),
+   base:B('35% (ปี 2569)','35% (2026)'),baseW:B('4 ตร.ม./คน','4 m² per person'),target:B('50% ภายในปี 2573','50% by 2030'),targetW:B('100% ภายใน 1 ปี','100% within 1 year'),
+   calc:B('ประชากรที่อยู่ในระยะ 400 ม. จากพื้นที่สีเขียว ÷ ประชากรทั้งหมด × 100','Population within 400 m of green space ÷ total × 100'),calcW:[B('พื้นที่สวนทั้งหมด ÷ จำนวนสวน','Total park area ÷ number of parks'),B('จำนวนต้นไม้ในเมือง','Number of trees in the city')],
+   src:B('วิเคราะห์ GIS จาก OpenStreetMap/ผังเมือง + ข้อมูลประชากรรายชุมชน','GIS from OpenStreetMap/land use + population by community'),srcW:B('นับจำนวนสวนสาธารณะ','Count the parks'),
+   freq:B('รายปี','Annually'),resp:B('กองช่าง (งานสวนสาธารณะ) ร่วมกับกองยุทธศาสตร์และงบประมาณ','Engineering (parks) with Strategy & Budget'),dis:B('ชุมชน และกลุ่มอายุ','Community and age group'),
+   note:B('ระวัง: "4 ตร.ม./คน" เป็นค่าของอีกตัวชี้วัดหนึ่ง (ปริมาณ) ไม่ใช่ Baseline ของตัวชี้วัดนี้ (การเข้าถึง)','Careful: “4 m²/person” belongs to a different indicator (quantity), not this one (access)')}),
+ P({sdg:'11.6',obj:B('คุณภาพอากาศดีขึ้น','Better air quality'),ind:B('จำนวนวันที่ค่า PM2.5 เฉลี่ย 24 ชม. เกินมาตรฐานต่อปี','Days per year with 24-hr PM2.5 above standard'),
+   base:B('62 วัน (ปี 2569)','62 days (2026)'),baseW:B('แจกหน้ากาก 20,000 ชิ้น','20,000 masks distributed'),target:B('ไม่เกิน 40 วัน ภายในปี 2573','At most 40 days by 2030'),targetW:B('0 วันภายในปีหน้า','0 days next year'),
+   calc:B('นับวันที่ค่าเฉลี่ย 24 ชม. เกิน 37.5 µg/m³ (มาตรฐานไทย) ในรอบปี','Count days with 24-hr mean above 37.5 µg/m³ (Thai standard) per year'),calcW:[B('จำนวนจุดความร้อน (hotspot) ในจังหวัด','Number of hotspots in the province'),B('จำนวนเรื่องร้องเรียนเรื่องฝุ่น','Number of dust complaints')],
+   src:B('สถานีตรวจวัดของกรมควบคุมมลพิษ + เซนเซอร์ของเทศบาลที่สอบเทียบแล้ว','Pollution Control Department stations + calibrated municipal sensors'),srcW:B('สีท้องฟ้าจากภาพถ่าย','Sky colour in photos'),
+   freq:B('ตรวจวัดรายชั่วโมง สรุปรายปี','Hourly monitoring, annual summary'),resp:B('กองสาธารณสุขและสิ่งแวดล้อม','Public Health & Environment division'),dis:B('สถานีตรวจวัด/พื้นที่ และฤดูกาล','Station/area and season'),
+   note:B('Hotspot เป็นตัวชี้วัดสาเหตุ (การเผา) ใช้ประกอบได้ แต่ไม่ใช่ตัววัดคุณภาพอากาศที่คนหายใจ','Hotspots measure a cause (burning): useful context, but not the air people breathe')}),
+ P({sdg:'6.3',obj:B('ลดน้ำเสียที่ไม่ผ่านการบำบัด','Reduce untreated wastewater'),ind:B('ร้อยละของน้ำเสียชุมชนที่ได้รับการบำบัด','% of municipal wastewater treated'),
+   base:B('30% (ปี 2569)','30% (2026)'),baseW:B('ท่อรวบรวมน้ำเสีย 25 กม.','25 km of sewers'),target:B('55% ภายในปี 2573','55% by 2030'),targetW:B('100% ภายใน 1 ปี','100% within 1 year'),
+   calc:B('น้ำเสียที่เข้าระบบบำบัด (ลบ.ม./วัน) ÷ น้ำเสียที่เกิดขึ้นทั้งหมด (ประมาณจากการใช้น้ำประปา) × 100','Wastewater treated (m³/day) ÷ total generated (estimated from water use) × 100'),calcW:[B('จำนวนบ่อบำบัด','Number of treatment ponds'),B('ครัวเรือนที่มีบ่อเกรอะ','Households with septic tanks')],
+   src:B('มาตรวัดอัตราไหลของระบบบำบัด + ข้อมูลการใช้น้ำประปา','Plant flow meters + water utility consumption data'),srcW:B('สังเกตสีของน้ำในคลอง','Observing canal water colour'),
+   freq:B('เก็บรายเดือน สรุปรายปี','Monthly, summarised annually'),resp:B('กองช่างสุขาภิบาล / งานบำบัดน้ำเสีย','Sanitation engineering / wastewater unit'),dis:B('พื้นที่รับน้ำ (catchment) และชุมชน','Catchment and community'),
+   note:B('ถ้าไม่มีมาตรวัด ใช้สัดส่วนน้ำประปาที่กลายเป็นน้ำเสีย (ประมาณ 80%) เป็นค่าประมาณชั่วคราวได้ แต่ต้องระบุไว้','Without meters, a temporary estimate (≈80% of water use becomes wastewater) is fine if documented')}),
+ P({sdg:'11.1',obj:B('ครัวเรือนรายได้น้อยมีที่อยู่อาศัยมั่นคง','Secure housing for low-income households'),ind:B('ร้อยละของครัวเรือนที่อาศัยในชุมชนแออัดหรือไม่มีความมั่นคงในการอยู่อาศัย','% of households in informal settlements or insecure housing'),
+   base:B('12% (ปี 2569) จากการสำรวจชุมชน','12% (2026) from community survey'),baseW:B('ประชุมชุมชน 8 ครั้ง','8 community meetings'),target:B('8% ภายในปี 2573','8% by 2030'),targetW:B('0% ภายใน 1 ปี','0% within 1 year'),
+   calc:B('ครัวเรือนในชุมชนแออัดหรือไม่มีความมั่นคง ÷ ครัวเรือนทั้งหมด × 100','Households in informal/insecure housing ÷ all households × 100'),calcW:[B('จำนวนบ้านที่ทาสีใหม่','Houses repainted'),B('จำนวนชุมชนที่จดทะเบียน','Registered communities')],
+   src:B('สำรวจชุมชนร่วมกับเครือข่ายชุมชนและ พอช. + ข้อมูลทะเบียน','Community survey with community networks and CODI + registry data'),srcW:B('ทะเบียนบ้านอย่างเดียว','House registration only'),
+   freq:B('รายปี','Annually'),resp:B('กองสวัสดิการสังคม ร่วมกับกองช่าง','Social Welfare division with Engineering'),dis:B('ชุมชน สถานะการถือครอง และครัวเรือนที่มีผู้หญิงเป็นหัวหน้า','Community, tenure status and female-headed households'),
+   note:B('ทะเบียนบ้านอย่างเดียวจะมองไม่เห็นคนที่ไม่มีทะเบียนในพื้นที่ ซึ่งคือกลุ่มเป้าหมายหลักของตัวชี้วัดนี้','House registration alone misses unregistered residents — the very group this indicator targets')}),
+ P({sdg:'3.6',obj:B('ลดการเสียชีวิตจากอุบัติเหตุทางถนน','Reduce road deaths'),ind:B('ผู้เสียชีวิตจากอุบัติเหตุทางถนนต่อประชากร 100,000 คน','Road deaths per 100,000 population'),
+   base:B('18 คน/ประชากร 100,000 (ปี 2569)','18 per 100,000 (2026)'),baseW:B('กล้อง CCTV 120 ตัว','120 CCTV cameras'),target:B('ไม่เกิน 12 ภายในปี 2573','At most 12 by 2030'),targetW:B('0 ภายในปีหน้า','0 next year'),
+   calc:B('ผู้เสียชีวิต ÷ ประชากรทั้งหมด × 100,000','Deaths ÷ total population × 100,000'),calcW:[B('จำนวนด่านตรวจ','Number of checkpoints'),B('จำนวนใบสั่ง','Number of tickets issued')],
+   src:B('ข้อมูลบูรณาการ 3 ฐาน (สาธารณสุข ตำรวจ ประกันภัย) ระดับพื้นที่','Integrated 3-source data (health, police, insurance) at local level'),srcW:B('ข้อมูลตำรวจอย่างเดียว','Police data only'),
+   freq:B('รายปี','Annually'),resp:B('ศูนย์ความปลอดภัยทางถนนท้องถิ่น / งานจราจร','Local road safety centre / traffic unit'),dis:B('อายุ เพศ ประเภทผู้ใช้ถนน และจุดเกิดเหตุ','Age, sex, road-user type and location'),
+   note:B('ข้อมูลตำรวจอย่างเดียวมักต่ำกว่าความจริง การรวม 3 ฐานทำให้ตัวเลขครบขึ้น','Police data alone undercounts; combining 3 sources is more complete')}),
+ P({sdg:'16.7',obj:B('เสียงของประชาชนมีผลต่อแผนพัฒนาท้องถิ่น','Citizen voices shape the local plan'),ind:B('ร้อยละของข้อเสนอจากเวทีประชาคมที่ถูกบรรจุในแผนพัฒนาท้องถิ่น','% of forum proposals included in the local plan'),
+   base:B('18% (แผนรอบปัจจุบัน)','18% (current plan)'),baseW:B('เวที 12 ครั้ง','12 forums'),target:B('35% ในแผนรอบถัดไป','35% in the next plan'),targetW:B('100% ทุกข้อเสนอ','100% of all proposals'),
+   calc:B('ข้อเสนอที่ถูกบรรจุ ÷ ข้อเสนอทั้งหมดที่ผ่านเวที × 100','Proposals included ÷ all proposals from forums × 100'),calcW:[B('จำนวนผู้เข้าร่วมเวที','Number of participants'),B('จำนวนเวทีที่จัด','Number of forums')],
+   src:B('บันทึกข้อเสนอจากเวทีประชาคมเทียบกับโครงการในแผนพัฒนาท้องถิ่น','Forum proposal records matched against plan projects'),srcW:B('ยอดไลก์โพสต์ประชาสัมพันธ์เวที','Likes on forum promotion posts'),
+   freq:B('ทุกรอบการทบทวนแผน (รายปี)','Each plan review (annually)'),resp:B('กองยุทธศาสตร์และงบประมาณ','Strategy & Budget division'),dis:B('กลุ่มผู้เสนอ: ผู้หญิง เยาวชน ผู้สูงอายุ คนพิการ และชุมชน','Proposer group: women, youth, older persons, PWD, community'),
+   note:B('100% ไม่ใช่เป้าที่ดี เพราะไม่ใช่ทุกข้อเสนอจะเหมาะสมหรือทำได้ สิ่งสำคัญคือมีเหตุผลตอบกลับทุกข้อ','100% is a poor target: not every proposal is feasible. What matters is a reasoned response to each')}),
+ P({sdg:'13.1',obj:B('ลดผลกระทบจากความร้อนต่อกลุ่มเปราะบาง','Reduce heat impacts on vulnerable groups'),ind:B('ผู้ป่วยโรคจากความร้อนต่อประชากร 100,000 คน','Heat-related illness cases per 100,000'),
+   base:B('24 ราย/ประชากร 100,000 (ค่าเฉลี่ย 3 ปี)','24 per 100,000 (3-yr average)'),baseW:B('ปลูกต้นไม้ 2,000 ต้น','2,000 trees planted'),target:B('ลดลง 30% ภายในปี 2573','30% lower by 2030'),targetW:B('ไม่มีผู้ป่วยเลยในฤดูร้อนหน้า','Zero cases next summer'),
+   calc:B('ผู้ป่วยโรคจากความร้อน (ICD-10 กลุ่ม T67) ÷ ประชากร × 100,000','Heat illness cases (ICD-10 T67) ÷ population × 100,000'),calcW:[B('อุณหภูมิสูงสุดของปี','Highest temperature of the year'),B('จำนวนศูนย์คลายร้อน','Number of cooling centres')],
+   src:B('ข้อมูลผู้ป่วยจากโรงพยาบาลและ รพ.สต. ผ่านระบบข้อมูลสาธารณสุข','Patient data from hospitals and health centres via the health information system'),srcW:B('แอปพยากรณ์อากาศ','Weather forecast app'),
+   freq:B('รายเดือนช่วงฤดูร้อน สรุปรายปี','Monthly in hot season, annual summary'),resp:B('กองสาธารณสุขฯ ร่วมกับโรงพยาบาลในพื้นที่','Public Health division with local hospitals'),dis:B('อายุ เพศ อาชีพกลางแจ้ง และชุมชน','Age, sex, outdoor occupation and community'),
+   note:B('อุณหภูมิสูงสุดเป็นตัววัด "ภัย" ส่วนผู้ป่วยเป็นตัววัด "ผลกระทบ" ที่นโยบายของเมืองช่วยลดได้','Peak temperature measures the hazard; illness measures the impact city policy can reduce')}),
+];
+function buildPP(p){const f=(k,l,ok,wr,why)=>({k,l,opts:[{...ok,ok:true},...wr],why,order:shuffle([0,1,2,3])});
+  return [f('base',B('Baseline','Baseline'),p.base,[p.baseW,G.unknown,G.good],G.why.base),
+    f('target',B('Target','Target'),p.target,[p.targetW,G.incr,G.best],G.why.target),
+    f('calc',B('สูตรคำนวณ','Calculation'),p.calc,[...p.calcW,G.sat],G.why.calc),
+    f('src',B('แหล่งข้อมูล','Data source'),p.src,[p.srcW,G.exec,G.social],G.why.src),
+    f('freq',B('ความถี่','Frequency'),p.freq,G.freqW,G.why.freq),
+    f('resp',B('ผู้รับผิดชอบ','Responsible unit'),p.resp,G.respW,G.why.resp),
+    f('dis',B('การจำแนกข้อมูล','Disaggregation'),p.dis,G.disW,G.why.dis)]}
+const L4={
+  n:1,size:()=>PASSPORTS.length,time:210,color:'#d9822b',
+  title:B('Indicator Passport','Indicator Passport'),learnT:B('SMART Indicators — Baseline, Target, แหล่งข้อมูล','SMART indicators — baseline, target, data source'),
+  intro:B('กรอก Indicator Passport ให้สมบูรณ์ เลือกคำตอบที่ทำให้ตัวชี้วัดนี้วัดได้จริงและติดตามได้ ดูข้อมูลเมืองประกอบ','Complete the Indicator Passport so the indicator is truly measurable and trackable. Use the city profile.'),
+  init(k){const list=draw(PASSPORTS.length,k);return {list,sub:0,fields:buildPP(PASSPORTS[list[0]]),vals:{},checked:false,correct:0}},
+  render(el){const ls=S.ls,p=PASSPORTS[ls.list[ls.sub]];
+    let h=`${ls.list.length>1?`<div class="small muted" style="margin-bottom:6px">Passport ${ls.sub+1}/${ls.list.length}</div>`:''}
+     <details class="small" style="margin-bottom:12px"><summary><b>${TH()?'ข้อมูลเมือง':'City profile'}</b></summary>${cityHTML()}</details>
+     <div class="pp"><div class="pph"><b>🛂 Indicator Passport</b><span>${chips(p.sdg)}</span></div>
+     <div class="pprow"><b>${TH()?'เป้าหมาย':'Objective'}</b><span>${t(p.obj)}</span></div>
+     <div class="pprow"><b>${TH()?'ตัวชี้วัด':'Indicator'}</b><span><b>${t(p.ind)}</b></span></div>`;
+    ls.fields.forEach(f=>{const v=ls.vals[f.k];let cls='';if(ls.checked)cls=f.opts[v]&&f.opts[v].ok?'ok':'bad';
+      h+=`<div class="pprow ${cls}"><b>${t(f.l)}</b><select ${ls.checked?'disabled':''} onchange="L4.set('${f.k}',this.value)"><option value="">— ${TH()?'เลือก':'Select'} —</option>
+        ${f.order.map(oi=>`<option value="${oi}" ${String(v)===String(oi)?'selected':''}>${esc(t(f.opts[oi]))}</option>`).join('')}</select>
+        ${ls.checked?`<div class="why">${cls==='ok'?'✅ ':'⚠️ '+(TH()?'คำตอบที่ดีกว่า: ':'Better answer: ')+'<b>'+esc(t(f.opts[0]))+'</b> — '}${t(f.why)}</div>`:''}</div>`});
+    h+=`</div>`;
+    if(!ls.checked)h+=`<div class="actions"><button class="btn" onclick="L4.check()">${t(U.check)}</button></div>`;
+    else{h+=`<div class="fb ok">💡 ${t(p.note)}</div>`;
+      if(!ls.done)h+=`<div class="actions">${ls.sub<ls.list.length-1?`<button class="btn" onclick="L4.nextSub()">${t(U.nextPP)}</button>`:`<button class="btn green" onclick="finishLevel(Math.round(S.ls.correct/(7*S.ls.list.length)*100))">${t(U.finishLevel)}</button>`}</div>`}
+    el.innerHTML=h},
+  set(k,v){S.ls.vals[k]=v===''?undefined:parseInt(v,10)},
+  check(){const ls=S.ls;if(ls.fields.some(f=>ls.vals[f.k]==null)){toast(t(U.needAll));return}
+    ls.correct+=ls.fields.filter(f=>f.opts[ls.vals[f.k]].ok).length;ls.checked=true;render()},
+  nextSub(){const ls=S.ls;ls.sub++;ls.fields=buildPP(PASSPORTS[ls.list[ls.sub]]);ls.vals={};ls.checked=false;render();window.scrollTo(0,0)},
+};
+
+/* ================= MISSION 5: DATA ON A BUDGET (10) ================= */
+const D=(cost,pts,q,th,en,wth,wen)=>({cost,pts,q,th,en,why:B(wth,wen)});
+const DATA=[
+ {icon:'♻️',ind:B('ร้อยละของขยะที่ถูกนำกลับมาใช้ประโยชน์','% of waste recovered'),opts:[
+  D(15,30,'good','ข้อมูลชั่งน้ำหนักจากสถานีขนถ่ายและจุดรับซื้อของเทศบาล (มีอยู่แล้ว)','Weighbridge data from transfer station and buy-back points (exists)','ข้อมูลทางทะเบียนที่มีอยู่แล้ว ถูก แม่น เก็บได้รายเดือน','Existing administrative data: cheap, accurate, monthly'),
+  D(60,20,'ok','จ้างสำรวจขยะทุกครัวเรือนในเมือง','Survey every household’s waste','ละเอียด แต่แพงมากและทำซ้ำทุกปีได้ยาก','Detailed, but very costly and hard to repeat'),
+  D(0,0,'bad','ประมาณการจากความเห็นของเจ้าหน้าที่','Estimate from staff opinion','ฟรี แต่ตรวจสอบไม่ได้','Free but unverifiable')]},
+ {icon:'🌊',ind:B('ผู้ได้รับผลกระทบจากน้ำท่วม ต่อประชากร 100,000 คน','People affected by floods per 100,000'),opts:[
+  D(20,30,'good','ทะเบียนผู้ประสบภัยของงานป้องกันและบรรเทาสาธารณภัย','Disaster victim registry of the disaster prevention unit','บันทึกทุกครั้งที่เกิดภัยอยู่แล้ว เพิ่มช่องเพศ อายุ ความพิการ','Recorded at every event; add sex/age/disability fields'),
+  D(70,20,'ok','ซื้อภาพดาวเทียมความละเอียดสูงรายสัปดาห์และจ้างวิเคราะห์','Weekly high-res satellite imagery + outsourced analysis','เห็นพื้นที่ท่วม แต่ไม่ได้นับ “คน” โดยตรง และแพง','Shows flooded area, not people; expensive'),
+  D(5,0,'bad','รวบรวมจากข่าวหนังสือพิมพ์','Compile from newspaper reports','ไม่ครบถ้วน ข่าวรายงานเฉพาะเหตุการณ์ใหญ่','Incomplete: news covers only big events')]},
+ {icon:'🌳',ind:B('ร้อยละของประชากรที่อยู่ในระยะ 400 ม. จากพื้นที่สีเขียว','% of population within 400 m of green space'),opts:[
+  D(25,30,'good','วิเคราะห์ GIS จาก OpenStreetMap/ผังเมือง + ข้อมูลประชากรรายชุมชน','GIS with OpenStreetMap/land use + population by community','ใช้ข้อมูลเปิดและข้อมูลที่มีอยู่ เป็นแนวทางเดียวกับ Urban Monitoring Framework (UMF)','Uses open/existing data: the UMF approach'),
+  D(65,20,'ok','จ้างบินโดรนสำรวจทั้งเมือง','City-wide drone survey','ภาพละเอียด แต่แพงและยังต้องวิเคราะห์ GIS ต่อ','Detailed but costly; still needs GIS'),
+  D(5,0,'bad','นับจำนวนสวนสาธารณะในเมือง','Count the parks','นับจำนวนสวนไม่ได้บอกว่าคนอยู่ใกล้สวนหรือไม่','Counting parks says nothing about proximity')]},
+ {icon:'😷',ind:B('จำนวนวันที่ PM2.5 เกินมาตรฐานต่อปี','Days per year PM2.5 above standard'),opts:[
+  D(20,30,'good','สถานีของกรมควบคุมมลพิษ + เซนเซอร์เทศบาลที่สอบเทียบแล้ว','PCD stations + calibrated municipal sensors','ข้อมูลมาตรฐานที่มีอยู่ เสริมความละเอียดเชิงพื้นที่ด้วยเซนเซอร์','Existing standard data plus sensors for spatial detail'),
+  D(75,20,'ok','ติดตั้งสถานีตรวจวัดมาตรฐานใหม่ทุกตำบล','New reference stations in every subdistrict','แม่นยำมาก แต่แพงเกินงบเทศบาลมาก','Very accurate but far beyond budget'),
+  D(5,0,'bad','เซนเซอร์ราคาถูกที่ไม่สอบเทียบ 1 ตัวที่สำนักงาน','One uncalibrated low-cost sensor at the office','จุดเดียว ไม่สอบเทียบ ใช้แทนทั้งเมืองไม่ได้','One uncalibrated point cannot represent the city')]},
+ {icon:'🚱',ind:B('ร้อยละของน้ำเสียที่ได้รับการบำบัด','% of wastewater treated'),opts:[
+  D(15,30,'good','มาตรวัดอัตราไหลของระบบบำบัด + ข้อมูลการใช้น้ำประปา','Plant flow meters + water utility data','ใช้ข้อมูลที่มีอยู่จากสองหน่วยงาน คำนวณได้ตรงสูตร','Combines two existing sources; fits the formula'),
+  D(60,20,'ok','จ้างเก็บตัวอย่างน้ำทุกท่อระบายรายสัปดาห์','Weekly sampling at every drain outlet','ได้ข้อมูลคุณภาพน้ำ แต่แพงและไม่ได้ตอบสัดส่วนน้ำเสียที่บำบัดโดยตรง','Gives water quality but costly, and not the treated share'),
+  D(0,0,'bad','สังเกตสีและกลิ่นน้ำในคลอง','Observe canal colour and smell','ไม่มีมาตรฐาน วัดซ้ำไม่ได้','No standard, not repeatable')]},
+ {icon:'🚸',ind:B('ผู้เสียชีวิตจากอุบัติเหตุทางถนนต่อประชากร 100,000 คน','Road deaths per 100,000'),opts:[
+  D(10,30,'good','ข้อมูลบูรณาการ 3 ฐาน (สาธารณสุข ตำรวจ ประกันภัย)','Integrated 3-source data (health, police, insurance)','มีอยู่แล้วระดับจังหวัด/อำเภอ ครบกว่าฐานเดียว','Already available locally; more complete than any one source'),
+  D(60,20,'ok','จ้างสำรวจครัวเรือนเรื่องอุบัติเหตุทั้งเมือง','City-wide household crash survey','ได้ข้อมูลอุบัติเหตุเล็กน้อยด้วย แต่แพงและซ้ำซ้อน','Captures minor crashes too, but costly and duplicative'),
+  D(5,0,'bad','ข้อมูลตำรวจอย่างเดียว','Police data only','มักต่ำกว่าความจริง เพราะหลายเหตุการณ์ไม่ได้แจ้งความ','Undercounts: many crashes are never reported')]},
+ {icon:'🏚️',ind:B('ร้อยละของครัวเรือนในที่อยู่อาศัยไม่มั่นคง','% of households in insecure housing'),opts:[
+  D(30,30,'good','สำรวจชุมชนร่วมกับเครือข่ายชุมชนและ พอช. (ชุมชนเก็บข้อมูลเอง)','Community-led survey with networks and CODI','ชุมชนรู้จักพื้นที่ดี เห็นคนที่ไม่มีทะเบียน และสร้างความเป็นเจ้าของข้อมูล','Communities know the ground, see the unregistered, own the data'),
+  D(70,20,'ok','จ้างบริษัทสำรวจทุกครัวเรือนในเมือง','Commission a firm to survey every household','ครบ แต่แพง และคนในชุมชนแออัดอาจไม่ไว้ใจผู้สำรวจภายนอก','Complete but costly; residents may distrust outsiders'),
+  D(0,0,'bad','ทะเบียนบ้าน','House registration','มองไม่เห็นคนที่ไม่มีทะเบียน ซึ่งคือกลุ่มเป้าหมายหลัก','Misses unregistered residents: the main target group')]},
+ {icon:'🚌',ind:B('ร้อยละของประชากรที่อยู่ในระยะ 500 ม. จากจุดจอดรถ','% of population within 500 m of a stop'),opts:[
+  D(20,30,'good','GIS ตำแหน่งจุดจอด + ข้อมูลประชากรรายชุมชน','GIS of stops + population by community','คำนวณระยะเข้าถึงได้ตรงตามสูตร SDG 11.2.1','Computes access exactly as SDG 11.2.1'),
+  D(65,20,'ok','จ้างสำรวจพฤติกรรมการเดินทางของครัวเรือนทั้งเมือง','City-wide household travel survey','ได้ข้อมูลพฤติกรรมเชิงลึก แต่แพงเกินสำหรับตัวชี้วัดนี้','Rich behaviour data, but too costly for this indicator'),
+  D(0,0,'bad','จำนวนรถโดยสารในเมือง','Number of buses in the city','ไม่ได้บอกว่าคนอยู่ใกล้จุดจอดหรือไม่','Says nothing about proximity to stops')]},
+ {icon:'🗳️',ind:B('ร้อยละของข้อเสนอประชาคมที่ถูกบรรจุในแผน','% of forum proposals included in the plan'),opts:[
+  D(10,30,'good','บันทึกข้อเสนอจากเวทีเทียบกับแผน (กองยุทธศาสตร์มีอยู่แล้ว)','Forum records vs plan (held by Strategy division)','ข้อมูลมีอยู่แล้ว แค่จัดเก็บให้เป็นระบบและแยกกลุ่มผู้เสนอ','Data exists; just systematise it and record proposer groups'),
+  D(60,20,'ok','จ้างที่ปรึกษาประเมินการมีส่วนร่วมเต็มรูปแบบ','Full participation evaluation by consultants','ได้ข้อมูลเชิงลึก แต่แพงและไม่ยั่งยืน','In-depth but costly and not sustainable'),
+  D(0,0,'bad','ยอดไลก์โพสต์ประชาสัมพันธ์เวที','Likes on forum promotion posts','วัดการรับรู้ ไม่ได้วัดว่าข้อเสนอถูกนำไปใช้','Measures reach, not proposals adopted')]},
+ {icon:'🌡️',ind:B('ผู้ป่วยโรคจากความร้อนต่อประชากร 100,000 คน','Heat illness cases per 100,000'),opts:[
+  D(15,30,'good','ข้อมูลผู้ป่วยจากโรงพยาบาลและ รพ.สต. (ระบบข้อมูลสาธารณสุข)','Hospital and health-centre records (health information system)','มีอยู่แล้วในระบบสาธารณสุข ขอความร่วมมือดึงข้อมูลรายพื้นที่','Already in the health system; request area-level extracts'),
+  D(70,20,'ok','สำรวจสุขภาพทุกครัวเรือนทุกเดือนช่วงหน้าร้อน','Monthly household health survey in hot season','ได้อาการที่ไม่ได้ไปหาหมอด้วย แต่แพงมาก','Captures unreported cases, but very costly'),
+  D(0,0,'bad','จำนวนวันที่อุณหภูมิเกิน 40°C','Days above 40°C','วัด “ภัย” ไม่ใช่ “ผลกระทบต่อสุขภาพ”','Measures the hazard, not the health impact')]},
+];
+const QL={good:B('น่าเชื่อถือ','Reliable'),ok:B('น่าเชื่อถือแต่แพง','Reliable but costly'),bad:B('ความน่าเชื่อถือต่ำ','Low reliability')};
+const QC={good:'#e7f5ec',ok:'#fff4e0',bad:'#fbe9e6'};
+const L5={
+  n:3,size:()=>DATA.length,time:60,color:'#0A97D9',
+  title:B('ข้อมูลภายใต้งบจำกัด','Data on a Budget'),learnT:B('Data Availability — ใช้ข้อมูลที่มีอยู่ก่อน','Data availability — use what exists first'),
+  intro:B('ทีมมีงบเก็บข้อมูลจำกัด เลือกแหล่งข้อมูลให้ครบทุกตัวชี้วัดโดยไม่เกินงบ ข้อมูลที่ดีที่สุดไม่จำเป็นต้องแพงที่สุด','Your data budget is limited. Choose a source for every indicator without overspending. The best data isn’t always the most expensive.'),
+  init(k){const list=draw(DATA.length,k);return {list,budget:Math.round(100*k/3),pick:{},checked:false,orders:list.map(()=>shuffle([0,1,2]))}},
+  spent(){const ls=S.ls;return Object.entries(ls.pick).reduce((s,[i,o])=>s+DATA[ls.list[i]].opts[o].cost,0)},
+  render(el){const ls=S.ls,sp=this.spent(),over=sp>ls.budget;
+    let h=`<div class="budget"><b>🪙 ${TH()?'ใช้ไป':'Spent'} ${sp} / ${ls.budget}</b>${over?` <span style="color:var(--bad);font-weight:600">— ${TH()?'เกินงบ!':'Over budget!'}</span>`:''}
+      <div class="bar"><i class="${over?'over':''}" style="width:${Math.min(100,sp/ls.budget*100)}%"></i></div></div>`;
+    ls.list.forEach((di,i)=>{const d=DATA[di];h+=`<div class="card" style="padding:14px"><h3>${d.icon} ${t(d.ind)}</h3>`;
+      ls.orders[i].forEach(oi=>{const o=d.opts[oi],sel=ls.pick[i]===oi;let cls=sel?'sel':'';if(ls.checked&&sel)cls=o.q==='good'?'ok':(o.q==='ok'?'sel':'bad');
+        h+=`<button class="src ${cls}" ${ls.checked?'disabled':''} onclick="L5.choose(${i},${oi})"><span class="coin">🪙 ${o.cost}</span><span>${esc(t(o))}
+          ${ls.checked?`<span class="qual" style="background:${QC[o.q]}">${t(QL[o.q])}</span><div class="small muted" style="margin-top:4px">${t(o.why)}</div>`:''}</span></button>`});
+      h+=`</div>`});
+    if(!ls.checked)h+=`<div class="actions"><button class="btn" ${over?'disabled':''} onclick="L5.check()">${t(U.check)}</button></div>`;
+    else h+=`<div class="fb ok">💡 ${TH()?'เริ่มจากข้อมูลทางทะเบียนที่เทศบาลหรือหน่วยงานอื่นมีอยู่แล้ว ปรับแบบฟอร์มให้เก็บข้อมูลจำแนกกลุ่มได้ แล้วค่อยลงทุนสำรวจใหม่เฉพาะช่องว่างที่สำคัญ ข้อมูลฟรีที่ตรวจสอบไม่ได้มีต้นทุนแฝง คือการตัดสินใจที่ผิด':'Start with administrative data the city or partners already hold, adjust forms to capture disaggregation, and survey only critical gaps. Free but unverifiable data has a hidden cost: wrong decisions.'}</div>`;
+    el.innerHTML=h},
+  choose(i,oi){S.ls.pick[i]=oi;render()},
+  check(){const ls=S.ls;if(Object.keys(ls.pick).length<ls.list.length){toast(t(U.needAll));return}if(this.spent()>ls.budget)return;ls.checked=true;
+    const pts=Object.entries(ls.pick).reduce((s,[i,o])=>s+DATA[ls.list[i]].opts[o].pts,0);finishLevel(Math.round(pts/(30*ls.list.length)*90)+10)},
+};
+
+/* ================= MISSION 6: LEAVE NO ONE BEHIND (10) ================= */
+const DIMS=[
+ {id:'sex',icon:'⚧',...B('เพศ','Sex / gender')},{id:'age',icon:'👵',...B('อายุ','Age')},{id:'dis',icon:'♿',...B('ความพิการ','Disability')},
+ {id:'area',icon:'📍',...B('พื้นที่ / ชุมชน (รวมชุมชนไม่เป็นทางการ)','Area / community (incl. informal settlements)')},
+ {id:'inc',icon:'💰',...B('รายได้','Income')},{id:'mig',icon:'🧳',...B('สถานะการย้ายถิ่น / แรงงานข้ามชาติ','Migration status')},
+];
+const PERSONAS=[
+ {id:'a',ans:'age',...B('👵 ป้าสมศรี อายุ 72 ปี อยู่คนเดียว ไม่มีสมาร์ทโฟน ไม่ได้รับแจ้งเตือนภัยน้ำท่วมทางแอป','👵 Auntie Somsri, 72, lives alone, no smartphone, misses app flood alerts'),why:B('จำแนกตามอายุ จะเห็นว่าผู้สูงอายุ (20% ของเมือง) ได้รับการแจ้งเตือนน้อยกว่า','Age data shows older persons (20% of the city) get fewer alerts')},
+ {id:'b',ans:'sex',...B('👩 น้องฟ้า นักศึกษาหญิง กลับบ้านดึก ป้ายรถไม่มีไฟส่องสว่าง ไม่กล้ารอรถ','👩 Fah, a female student, returns late; unlit stops feel unsafe'),why:B('จำแนกตามเพศ จะเห็นว่าผู้หญิงใช้ขนส่งยามค่ำน้อยกว่าเพราะไม่ปลอดภัย','Sex data shows women avoid night transit for safety reasons')},
+ {id:'c',ans:'dis',...B('♿ ลุงชาติ ใช้วีลแชร์ ทางเท้าขาดตอน ขึ้นรถโดยสารพื้นสูงไม่ได้','♿ Uncle Chart uses a wheelchair; broken sidewalks and high-floor buses block him'),why:B('อยู่ใกล้ป้ายรถแต่ใช้งานไม่ได้จริง ต้องจำแนกตามความพิการจึงจะเห็น','Near a stop but cannot use it: only visible with disability data')},
+ {id:'d',ans:'area',...B('🏚️ ครอบครัวในชุมชนริมคลองที่ไม่มีทะเบียนบ้านในพื้นที่ ไม่ถูกนับในสถิติของเทศบาล','🏚️ A canal-side family without local registration, missing from municipal statistics'),why:B('ข้อมูลจากทะเบียนบ้านมองไม่เห็นชุมชนไม่เป็นทางการ ต้องจำแนกตามพื้นที่และสำรวจภาคสนาม','Registry data misses informal settlements; disaggregate by area and survey on the ground')},
+ {id:'e',ans:'mig',...B('🧳 มิน แรงงานข้ามชาติ ไม่อยู่ในทะเบียนราษฎร์ อ่านประกาศภาษาไทยไม่ได้','🧳 Min, a migrant worker, not in the civil registry, cannot read Thai notices'),why:B('แรงงานข้ามชาติมักไม่อยู่ในฐานข้อมูลประชากร ต้องจำแนกสถานะการย้ายถิ่นและสื่อสารหลายภาษา','Migrants are often absent from population data; track status, communicate multilingually')},
+ {id:'f',ans:'inc',...B('💰 แม่ค้าหาบเร่ รายได้วันละ 300 บาท ค่าโดยสารไป-กลับกินรายได้ไป 1 ใน 5','💰 A street vendor earning 300 baht/day; round-trip fares take a fifth'),why:B('มีรถผ่านหน้าบ้านแต่จ่ายไม่ไหว จำแนกตามรายได้จะเห็นปัญหาความสามารถในการจ่าย','The bus passes by but is unaffordable: income data reveals it')},
+ {id:'g',ans:'dis',...B('👂 คุณแก้ว หูหนวก ไม่ได้ยินเสียงไซเรนเตือนภัย และประกาศของเทศบาลไม่มีล่ามภาษามือ','👂 Kaew is Deaf: cannot hear sirens, and notices have no sign-language interpretation'),why:B('ระบบเตือนภัยที่ครอบคลุม 100% ของพื้นที่ อาจไม่ครอบคลุมทุกคน ถ้าไม่จำแนกตามความพิการ','“100% coverage” may not reach everyone unless disability is tracked')},
+ {id:'h',ans:'sex',...B('🤱 แม่เลี้ยงเดี่ยวกับลูกเล็ก ศูนย์พักพิงน้ำท่วมไม่มีห้องน้ำแยกและพื้นที่ปลอดภัยสำหรับผู้หญิง','🤱 A single mother with young children; flood shelters lack separate toilets and safe space for women'),why:B('จำแนกตามเพศ จะเห็นว่าผู้หญิงบางส่วนเลือกไม่อพยพเพราะศูนย์พักพิงไม่ปลอดภัย','Sex data shows some women avoid evacuating because shelters feel unsafe')},
+ {id:'i',ans:'age',...B('🧒 เด็กประถมเดินไปโรงเรียนริมถนนที่ไม่มีทางเท้า','🧒 Primary pupils walk to school along roads without sidewalks'),why:B('สถิติอุบัติเหตุรวมไม่บอกว่าเด็กเสี่ยงกว่า ต้องจำแนกตามอายุ','Total crash numbers hide children’s higher risk: disaggregate by age')},
+ {id:'j',ans:'inc',...B('🏠 ครอบครัวเช่าห้องรายวัน ไม่มีเงินจ่ายค่าเชื่อมต่อท่อน้ำเสียและน้ำประปา','🏠 A family renting by the day cannot afford sewer and water connection fees'),why:B('ท่อผ่านหน้าบ้านไม่ได้แปลว่าเชื่อมต่อแล้ว จำแนกตามรายได้จะเห็นช่องว่างนี้','Pipes passing by ≠ connected: income data reveals the gap')},
+];
+const L6={
+  n:6,size:()=>PERSONAS.length,time:30,color:'#DD1367',reuse:true,
+  title:B('ไม่ทิ้งใครไว้ข้างหลัง','Leave No One Behind'),learnT:B('GEDSI และการจำแนกข้อมูล (Disaggregation)','GEDSI & data disaggregation'),
+  intro:B('รายงานประจำปีของเมืองบอกว่า "ประชาชน 85% เข้าถึงบริการเมือง และพึงพอใจ 95%" ฟังดูดี แต่ค่าเฉลี่ยอาจซ่อนคนเหล่านี้ไว้ จับคู่แต่ละคนกับการจำแนกข้อมูลที่จะทำให้เมืองมองเห็นเขา (ใช้มิติเดิมซ้ำได้)','The annual report says “85% access city services, 95% satisfied.” Averages can hide these people. Match each person to the disaggregation that makes them visible (dimensions can repeat).'),
+  init(k){return {list:draw(PERSONAS.length,k).map(i=>PERSONAS[i].id),pairs:{},selL:null,checked:false,dims:shuffle(DIMS).map(d=>d.id)}},
+  cfg(){const ls=S.ls;return {left:ls.list.map(id=>PERSONAS.find(p=>p.id===id)),right:ls.dims.map(id=>DIMS.find(d=>d.id===id)),reuse:true,isOk:(l,a)=>a===l.ans,
+    hint:B('แตะการ์ดประชาชน แล้วแตะมิติการจำแนกข้อมูล','Tap a person, then a disaggregation dimension'),
+    lTitle:B('คนที่ค่าเฉลี่ยมองไม่เห็น','People the average hides'),rTitle:B('จำแนกข้อมูลตาม…','Disaggregate by…'),
+    rLabel:r=>`${r.icon} ${esc(t(r))}`,rShort:r=>`${r.icon} ${esc(t(r))}`}},
+  render(el){const ls=S.ls;let h=matchRender(this.cfg());
+    if(!ls.checked)h+=`<div class="actions"><button class="btn" onclick="L6.check()">${t(U.check)}</button></div>`;
+    else h+=`<div class="fb ok"><b>💬 ${t(U.discuss)}:</b><ul>
+      <li>${TH()?'ตัวชี้วัดในแผนพัฒนาท้องถิ่นของเมืองคุณ จำแนกข้อมูลแบบใดได้แล้ว แบบใดยังทำไม่ได้?':'Which disaggregations can your local plan indicators already provide? Which not yet?'}</li>
+      <li>${TH()?'ความพึงพอใจ 95% — อีก 5% คือใคร และใครที่ไม่เคยถูกสำรวจเลย?':'95% satisfied: who are the other 5%, and who was never surveyed?'}</li>
+      <li>${TH()?'คนคนเดียวอาจเจอหลายมิติพร้อมกัน (เช่น ผู้หญิงสูงอายุที่พิการ) ข้อมูลของเมืองวิเคราะห์แบบนี้ได้หรือไม่?':'One person can face several dimensions at once (e.g. an older woman with a disability). Can your data show that?'}</li></ul></div>`;
+    el.innerHTML=h},
+  check(){const ls=S.ls;if(Object.keys(ls.pairs).length<ls.list.length){toast(t(U.needAll));return}
+    ls.checked=true;const L=this.cfg().left;finishLevel(Math.round(L.filter(p=>ls.pairs[p.id]===p.ans).length/L.length*100))},
+};
+
+const LEVELS=[L1,L2,L3,L4,L5,L6];
+const TAKE=[
+ B('ตัวชี้วัดในแผนควรวัด Outcome (การเปลี่ยนแปลงที่เกิดกับประชาชน) ไม่ใช่แค่ Activity หรือ Output','Plan indicators should measure outcomes for people, not just activities or outputs.'),
+ B('ระวัง 4 กับดัก: นับกิจกรรม ความสำเร็จ 100% ค่าเฉลี่ยที่ซ่อนคน และตัวชี้วัดที่กว้างจนวัดไม่ได้','Avoid 4 traps: counting activities, “100% complete”, averages that hide people, vague indicators.'),
+ B('เชื่อมกับ SDG ในระดับ Target และอธิบายความเชื่อมโยงได้ ไม่ใช่แค่แปะโลโก้ Goal','Link to SDG Targets and explain the link, not just a Goal logo.'),
+ B('ตัวชี้วัดที่ดีต้องมี Baseline, Target, สูตร, แหล่งข้อมูล, ความถี่, เจ้าภาพ และการจำแนกข้อมูล','A good indicator has a baseline, target, formula, data source, frequency, owner and disaggregation.'),
+ B('เริ่มจากข้อมูลที่เมืองมีอยู่แล้ว ข้อมูลที่ดีที่สุดไม่จำเป็นต้องแพงที่สุด','Start with data the city already has; the best data isn’t always the most expensive.'),
+ B('จำแนกข้อมูลตามเพศ อายุ ความพิการ พื้นที่ รายได้ และสถานะการย้ายถิ่น เพื่อไม่ทิ้งใครไว้ข้างหลัง','Disaggregate by sex, age, disability, area, income and migration status to leave no one behind.'),
+];
+
+/* ================= FLOW ================= */
+const count=L=>S.mode==='practice'?L.size():L.n;
+const limitOf=L=>Math.round(L.time*count(L)/10)*10;
+function startTimer(sec){clearInterval(S.timer);S.timeLimit=sec;S.timeLeft=sec;
+  S.timer=setInterval(()=>{if(S.ls&&S.ls.done){clearInterval(S.timer);return}if(S.timeLeft>0)S.timeLeft--;updTimer()},1000)}
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function updTimer(){const e=document.getElementById('timer');if(!e)return;e.textContent='⏱ '+fmt(S.timeLeft);e.classList.toggle('low',S.timeLeft<=30)}
+function finishLevel(score){if(S.ls.done)return;clearInterval(S.timer);
+  const bonus=score>0?Math.round(20*S.timeLeft/S.timeLimit*score/100):0;
+  S.results[S.li]={score,bonus};S.ls.done=true;render();
+  setTimeout(()=>{const d=document.getElementById('donebox');if(d)d.scrollIntoView({behavior:'smooth',block:'center'})},50)}
+const totalScore=()=>S.results.reduce((s,r)=>s+(r?r.score+r.bonus:0),0);
+function goLevel(i){S.li=i;const L=LEVELS[i];S.ls=L.init(count(L));S.screen='level';render();startTimer(limitOf(L));window.scrollTo(0,0)}
+function setRng(){rng=S.seed?mulberry32(hashStr(S.seed.toUpperCase())):Math.random}
+function startGame(){
+  const team=document.getElementById('team').value.trim(),city=document.getElementById('city').value.trim();
+  if(!team){toast(TH()?'กรุณาใส่ชื่อทีม':'Please enter a team name');return}
+  S.team=team;S.city=city||(TH()?'เมืองจำลอง':'Simulated City');S.seed=document.getElementById('seed').value.trim();
+  S.mode='game';S.results=[];setRng();goLevel(0)}
+function startPractice(i){S.mode='practice';S.team=TH()?'ฝึกซ้อม':'Practice';S.city='';S.results=[];rng=Math.random;goLevel(i)}
+function nextLevel(){if(S.li<LEVELS.length-1)goLevel(S.li+1);else{S.screen='summary';saveBoard();render();window.scrollTo(0,0)}}
+function toStart(){clearInterval(S.timer);if(S.mode==='practice')S.team='';S.screen='start';S.mode='game';render();window.scrollTo(0,0)}
+function quit(){if(S.mode==='practice'||confirm(t(U.confirmQuit)))toStart()}
+function toggleLang(){S.lang=S.lang==='th'?'en':'th';document.documentElement.lang=S.lang;render()}
+const BK='sdgDominoBoard_v2';
+function getBoard(){try{return JSON.parse(localStorage.getItem(BK)||'[]')}catch(e){return []}}
+function saveBoard(){try{const b=getBoard();b.push({team:S.team,city:S.city,seed:S.seed,score:totalScore(),at:Date.now()});localStorage.setItem(BK,JSON.stringify(b))}catch(e){}}
+function clearBoard(){if(confirm(t(U.confirmClear))){try{localStorage.removeItem(BK)}catch(e){}render()}}
+function badge(sc){if(sc>=640)return '🏆 SDG Champion City';if(sc>=520)return '📊 Data-driven City';if(sc>=400)return '🌱 Rising SDG City';return '🚧 City in Transition'}
+
+/* ================= RENDER ================= */
+function render(){
+  document.getElementById('langbtn').textContent=TH()?'EN':'ไทย';
+  const ti=document.getElementById('topinfo');
+  ti.innerHTML=S.screen==='start'?'':(S.mode==='practice'?`<span class="pill">🧪 ${t(U.practiceMode)}</span>`:`<span class="pill">👥 ${esc(S.team)} · ${esc(S.city)}</span> <span class="pill">⭐ ${totalScore()}</span>`);
+  const app=document.getElementById('app');
+  if(S.screen==='start')return renderStart(app);
+  if(S.screen==='summary')return renderSummary(app);
+  renderLevel(app);
+}
+function renderStart(app){
+  const board=getBoard().sort((a,b)=>b.score-a.score);
+  app.innerHTML=`<div class="card"><h1>SDG Domino</h1><div style="font-weight:600;font-size:18px">Connect the Dots, Transform Your City</div><p class="muted">${t(U.sub)}</p>
+    <div class="grid2"><div>
+      <label class="f">${t(U.team)}</label><input type="text" id="team" value="${esc(S.mode==='game'?S.team:'')}" placeholder="${t(U.teamPh)}" maxlength="40">
+      <label class="f">${t(U.city)}</label><input type="text" id="city" value="" placeholder="${t(U.cityPh)}" maxlength="40">
+      <label class="f">${t(U.seed)}</label><input type="text" id="seed" value="${esc(S.seed)}" placeholder="HY2026" maxlength="20">
+      <div class="small muted" style="margin-top:4px">${t(U.seedHelp)}</div>
+      <div class="actions"><button class="btn" onclick="startGame()">▶ ${t(U.start)}</button></div>
+      <h3 style="margin-top:20px">${t(U.how)}</h3><p class="small muted" style="margin:0">${t(U.howTxt)}</p></div>
+    <div><h3>${t(U.missions)}</h3>${LEVELS.map((L,i)=>`<div class="mission"><div class="mnum" style="background:${L.color}">${i+1}</div><div><b>${t(L.title)}</b><div class="small muted">${t(L.learnT)}</div><div class="small muted">${t(U.bank)} ${L.n} · ${fmt(Math.round(L.time*L.n/10)*10)}</div></div></div>`).join('')}</div></div></div>
+    <div class="card"><h3>🧪 ${t(U.practice)}</h3><p class="small muted" style="margin-top:0">${t(U.practiceNote)}</p>
+      <div class="prac">${LEVELS.map((L,i)=>`<button onclick="startPractice(${i})"><span class="sdgchip" style="background:${L.color}">${i+1}</span> <b>${t(L.title)}</b><div class="small muted">${L.size()} ${TH()?'โจทย์':'exercises'} · ~${Math.round(L.time*L.size()/60)} ${TH()?'นาที':'min'}</div></button>`).join('')}</div></div>
+    <div class="card"><h3>📍 ${TH()?'ข้อมูลเมืองจำลองที่ใช้ในเกม':'Simulated city used in the game'}</h3>${cityHTML()}</div>
+    <div class="card"><h3>🏅 ${t(U.board)}</h3>${board.length?`<table><tr><th>${t(U.rank)}</th><th>${t(U.team_)}</th><th>${TH()?'เมือง':'City'}</th><th>${TH()?'รหัสชุดโจทย์':'Set code'}</th><th style="text-align:right">${t(U.score)}</th></tr>
+      ${board.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.team)}</td><td>${esc(r.city)}</td><td>${esc(r.seed||'—')}</td><td class="n"><b>${r.score}</b></td></tr>`).join('')}</table>
+      <div class="actions noprint"><button class="btn ghost" onclick="clearBoard()">${t(U.clearBoard)}</button></div>`:`<p class="muted small">${t(U.noBoard)}</p>`}</div>`;
+}
+function renderLevel(app){
+  const L=LEVELS[S.li],r=S.results[S.li],pr=S.mode==='practice';
+  const doneBtns=pr?`<button class="btn" onclick="goLevel(${S.li})">🔄 ${t(U.practiceAgain)}</button><button class="btn" onclick="toStart()">${t(U.quit)}</button>`
+    :`<button class="btn" onclick="nextLevel()">${S.li<5?t(U.next):t(U.toSummary)}</button>`;
+  app.innerHTML=`<div class="card">
+    ${pr?'':`<div class="progress">${LEVELS.map((_,i)=>`<span class="${i<S.li||(i===S.li&&S.ls.done)?'done':(i===S.li?'cur':'')}"></span>`).join('')}</div>`}
+    <div class="lvhead"><span class="tag" style="background:${L.color}">${pr?'🧪 ':''}${t(U.mission)} ${S.li+1}${pr?'':'/6'}</span><h2 style="margin:0">${t(L.title)}</h2><div style="flex:1"></div><span class="timer" id="timer"></span></div>
+    <div class="intro">${t(L.intro)}<br><span class="learn">🎯 ${t(U.learn)}: ${t(L.learnT)}</span></div>
+    <div id="body"></div>
+    ${S.ls.done?`<div class="done" id="donebox"><div><div class="small" style="opacity:.85">${t(U.missionScore)}</div><div class="big">${r.score}/100</div></div>
+      <div><div class="small" style="opacity:.85">${t(U.timeBonus)}</div><div class="big">+${r.bonus}</div></div><div style="flex:1"></div>${doneBtns}</div>`:''}
+    <div class="actions noprint" style="justify-content:flex-end"><button class="btn ghost sm" onclick="quit()">${t(U.quit)}</button></div></div>`;
+  L.render(document.getElementById('body'));updTimer();
+}
+function renderSummary(app){
+  const sc=totalScore(),max=LEVELS.length*120;
+  app.innerHTML=`<div class="card" style="text-align:center"><div class="muted">${esc(S.team)} · ${esc(S.city)}${S.seed?` · ${TH()?'ชุดโจทย์':'Set'} ${esc(S.seed)}`:''}</div>
+    <div class="score-big">${sc}<span style="font-size:24px;color:var(--muted)"> / ${max}</span></div><div class="badge">${badge(sc)}</div></div>
+    <div class="grid2"><div class="card"><h3>${t(U.score)}</h3><table><tr><th>${t(U.mission)}</th><th style="text-align:right">${t(U.score)}</th><th style="text-align:right">${t(U.timeBonus)}</th></tr>
+      ${LEVELS.map((L,i)=>`<tr><td>${i+1}. ${t(L.title)}</td><td class="n">${S.results[i]?S.results[i].score:0}</td><td class="n">+${S.results[i]?S.results[i].bonus:0}</td></tr>`).join('')}
+      <tr><td><b>${t(U.total)}</b></td><td class="n" colspan="2"><b>${sc}</b></td></tr></table></div>
+    <div class="card"><h3>💡 ${t(U.takeaways)}</h3><ol style="margin:0;padding-left:20px">${TAKE.map(x=>`<li style="margin-bottom:6px">${t(x)}</li>`).join('')}</ol></div></div>
+    <div class="actions noprint"><button class="btn" onclick="S.team='';toStart()">🔄 ${t(U.playAgain)}</button>
+      <button class="btn ghost" onclick="copyRes()">📋 ${t(U.copy)}</button><button class="btn ghost" onclick="window.print()">🖨 ${t(U.print)}</button></div>`;
+}
+function copyRes(){
+  const txt=`SDG Domino — ${S.team} (${S.city})${S.seed?' ['+S.seed+']':''}\n`+LEVELS.map((L,i)=>`${i+1}. ${t(L.title)}: ${S.results[i]?S.results[i].score:0} +${S.results[i]?S.results[i].bonus:0}`).join('\n')+`\n${t(U.total)}: ${totalScore()} — ${badge(totalScore())}`;
+  const done=()=>toast(t(U.copied));
+  const fb=()=>{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done).catch(fb);else fb();
+}
+render();
+</script>
+</body>
+</html>
